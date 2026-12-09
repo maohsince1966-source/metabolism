@@ -1,0 +1,2038 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>🔥 代謝・METsマスター（基礎代謝・METsシミュレーター・国試過去問24問付き）</title>
+  <style>
+    :root {
+      --bg: #fff7ed;
+      --card: #ffffff;
+      --text: #1e293b;
+      --text-sub: #334155;
+      --muted: #64748b;
+      --border: #cbd5e1;
+      --border-light: #e2e8f0;
+
+      /* テーマ：オレンジ〜コーラル */
+      --primary: #ea580c;
+      --primary-dark: #c2410c;
+      --primary-mid: #f97316;
+      --primary-light: #ffedd5;
+      --primary-border: #fdba74;
+
+      /* 国試ゴールド */
+      --gold: #d97706;
+      --gold-dark: #92400e;
+      --gold-bg: #fef3c7;
+      --gold-border: #f59e0b;
+
+      /* ステータス */
+      --success: #16a34a;
+      --success-light: #dcfce7;
+      --success-border: #86efac;
+      --danger: #dc2626;
+      --danger-light: #fee2e2;
+      --danger-border: #fca5a5;
+      --blue: #0284c7;
+      --blue-light: #e0f2fe;
+      --blue-border: #7dd3fc;
+
+      /* 2024改訂METs 4色分類 */
+      --m-white-bg: #ffffff;
+      --m-white-bd: #94a3b8;
+      --m-white-tx: #334155;
+      --m-blue-bg: #e0f2fe;
+      --m-blue-bd: #38bdf8;
+      --m-blue-tx: #0369a1;
+      --m-yellow-bg: #fef9c3;
+      --m-yellow-bd: #eab308;
+      --m-yellow-tx: #854d0e;
+      --m-red-bg: #fee2e2;
+      --m-red-bd: #ef4444;
+      --m-red-tx: #991b1b;
+    }
+
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Inter", "Hiragino Kaku Gothic ProN", "Yu Gothic", sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+    }
+
+    .container {
+      max-width: 540px;
+      margin: 0 auto;
+      min-height: 100vh;
+      padding: 12px 12px 24px;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* ==========================================
+       ヘッダー
+       ========================================== */
+    .hero-header {
+      background: linear-gradient(135deg, #c2410c 0%, #ea580c 52%, #f97316 100%);
+      color: #ffffff;
+      border-radius: 16px;
+      padding: 14px 15px;
+      margin-bottom: 10px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      box-shadow: 0 4px 14px rgba(234, 88, 12, 0.28);
+    }
+
+    h1 { font-size: 1.16rem; font-weight: 900; margin: 0; letter-spacing: -0.02em; }
+    .header-sub { font-size: 0.68rem; opacity: 0.94; font-weight: 700; display: block; margin-top: 2px; }
+
+    .sound-btn {
+      background: rgba(255, 255, 255, 0.22);
+      border: 1px solid rgba(255, 255, 255, 0.45);
+      border-radius: 20px;
+      padding: 6px 11px;
+      font-size: 0.74rem;
+      font-weight: 800;
+      color: #ffffff;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    /* ==========================================
+       画面切替・共通UI
+       ========================================== */
+    .screen { display: none; flex-direction: column; gap: 11px; flex: 1; }
+    .screen.active { display: flex; }
+
+    .section-card {
+      background: var(--card);
+      border-radius: 14px;
+      padding: 13px;
+      box-shadow: 0 1px 4px rgba(15, 23, 42, 0.06);
+      border: 1px solid var(--border-light);
+    }
+
+    .section-title {
+      font-size: 0.82rem;
+      font-weight: 800;
+      color: var(--muted);
+      margin: 0 0 9px 0;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .primary-btn {
+      background: linear-gradient(135deg, #ea580c, #f97316);
+      color: #ffffff;
+      border: none;
+      border-radius: 12px;
+      padding: 13px;
+      font-size: 0.92rem;
+      font-weight: 800;
+      cursor: pointer;
+      width: 100%;
+      box-shadow: 0 2px 8px rgba(234, 88, 12, 0.26);
+    }
+    .primary-btn:active:not(:disabled) { transform: scale(0.98); }
+    .primary-btn:disabled { background: #94a3b8; box-shadow: none; cursor: not-allowed; opacity: 0.7; }
+
+    .weak-btn {
+      background: var(--gold-bg);
+      color: var(--gold-dark);
+      border: 2px solid var(--gold);
+      border-radius: 12px;
+      padding: 11px;
+      font-size: 0.87rem;
+      font-weight: 800;
+      cursor: pointer;
+      width: 100%;
+    }
+
+    .secondary-btn {
+      background: var(--card);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 11px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      cursor: pointer;
+      width: 100%;
+    }
+
+    /* ==========================================
+       国試過去問ゴールドバナー
+       ========================================== */
+    .kokushi-banner-btn {
+      width: 100%;
+      background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%);
+      border: none;
+      border-radius: 14px;
+      padding: 11px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      cursor: pointer;
+      color: #ffffff;
+      font-size: 0.82rem;
+      font-weight: 900;
+      box-shadow: 0 4px 12px rgba(217, 119, 6, 0.28);
+      text-align: left;
+    }
+    .kokushi-banner-top { display: flex; align-items: center; justify-content: space-between; gap: 6px; width: 100%; }
+    .kokushi-banner-left { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+    .kokushi-banner-sub { font-size: 0.68rem; font-weight: 800; background: rgba(255,255,255,0.24); padding: 2px 8px; border-radius: 20px; border: 1px solid rgba(255,255,255,0.45); }
+    .kokushi-mini-track { width: 100%; height: 6px; background: rgba(255,255,255,0.3); border-radius: 999px; overflow: hidden; }
+    .kokushi-mini-fill { height: 100%; background: #ffffff; border-radius: 999px; transition: width 0.3s ease; }
+
+    /* ==========================================
+       1段4等分 sticky タブ
+       ========================================== */
+    .game-tabs {
+      position: sticky;
+      top: 6px;
+      z-index: 40;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 4px;
+      background: rgba(254, 215, 170, 0.92);
+      backdrop-filter: blur(6px);
+      padding: 4px;
+      border-radius: 14px;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.08);
+    }
+    .game-tab-btn {
+      background: transparent;
+      border: none;
+      border-radius: 10px;
+      padding: 8px 2px;
+      color: #7c2d12;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2px;
+    }
+    .game-tab-btn.active { background: var(--card); color: var(--primary); box-shadow: 0 2px 6px rgba(15,23,42,0.08); }
+    .tab-icon { font-size: 1rem; line-height: 1.1; }
+    .tab-label { font-size: 0.63rem; font-weight: 800; white-space: nowrap; }
+
+    .tab-panel { display: none; flex-direction: column; gap: 11px; }
+    .tab-panel.active { display: flex; }
+
+    /* サブ3ボタン */
+    .sub-pills-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 4px;
+      background: #e2e8f0;
+      padding: 4px;
+      border-radius: 12px;
+    }
+    .sub-pill-btn {
+      background: transparent;
+      border: none;
+      border-radius: 9px;
+      padding: 8px 2px;
+      font-size: 0.7rem;
+      font-weight: 800;
+      color: var(--muted);
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .sub-pill-btn.active { background: var(--card); color: var(--primary-dark); box-shadow: 0 1px 4px rgba(15,23,42,0.08); }
+
+    /* ==========================================
+       タブ①：図解＆シミュレーター
+       ========================================== */
+    .stage-card {
+      background: var(--card);
+      border: 1px solid var(--border-light);
+      border-radius: 14px;
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      box-shadow: 0 2px 6px rgba(15,23,42,0.05);
+    }
+
+    .svg-box {
+      background: #f8fafc;
+      border: 1px solid var(--border-light);
+      border-radius: 12px;
+      padding: 6px 4px;
+      overflow: hidden;
+    }
+    .svg-box svg { display: block; width: 100%; height: auto; user-select: none; }
+
+    .formula-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 7px;
+    }
+    .formula-box {
+      background: var(--primary-light);
+      border: 1.5px solid var(--primary-border);
+      border-radius: 11px;
+      padding: 9px 10px;
+      font-size: 0.73rem;
+      line-height: 1.45;
+    }
+    .formula-box.blue {
+      background: var(--blue-light);
+      border-color: var(--blue-border);
+    }
+    .formula-head { font-weight: 900; font-size: 0.78rem; color: var(--primary-dark); margin-bottom: 3px; }
+    .formula-box.blue .formula-head { color: #0369a1; }
+
+    /* RQゲージ */
+    .rq-btns {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 4px;
+    }
+    .rq-btn {
+      background: #f8fafc;
+      border: 1.5px solid var(--border);
+      border-radius: 9px;
+      padding: 7px 2px;
+      font-size: 0.68rem;
+      font-weight: 900;
+      color: var(--text-sub);
+      cursor: pointer;
+      text-align: center;
+      line-height: 1.25;
+    }
+    .rq-btn.active { background: var(--primary); border-color: var(--primary); color: #ffffff; }
+
+    .detail-card {
+      background: #f8fafc;
+      border: 1.5px solid var(--border-light);
+      border-left: 4px solid var(--primary);
+      border-radius: 11px;
+      padding: 9px 11px;
+      font-size: 0.77rem;
+      line-height: 1.54;
+    }
+
+    /* SDA横棒グラフ */
+    .sda-row {
+      display: grid;
+      grid-template-columns: 58px 1fr 42px;
+      align-items: center;
+      gap: 7px;
+      font-size: 0.76rem;
+      font-weight: 800;
+    }
+    .bar-track { height: 14px; background: #e2e8f0; border-radius: 999px; overflow: hidden; }
+    .bar-fill { height: 100%; border-radius: 999px; }
+
+    /* BM変動因子チップ */
+    .bm-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px;
+    }
+    .bm-mini {
+      background: #f8fafc;
+      border: 1px solid var(--border-light);
+      border-radius: 10px;
+      padding: 8px 9px;
+      font-size: 0.72rem;
+      line-height: 1.4;
+    }
+    .bm-mini strong { color: var(--primary-dark); }
+
+    /* シミュレーター */
+    .sim-field { display: flex; flex-direction: column; gap: 5px; }
+    .sim-label-row { display: flex; justify-content: space-between; align-items: center; font-size: 0.78rem; font-weight: 800; color: var(--text-sub); }
+    .sim-val-badge { background: var(--primary-light); color: var(--primary-dark); border: 1px solid var(--primary-border); padding: 2px 9px; border-radius: 20px; font-weight: 900; font-variant-numeric: tabular-nums; }
+    .sim-range { width: 100%; accent-color: var(--primary); cursor: pointer; }
+    .sim-select {
+      width: 100%;
+      padding: 10px 11px;
+      border-radius: 10px;
+      border: 1.5px solid var(--border);
+      background: #f8fafc;
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--text);
+      outline: none;
+    }
+
+    .sim-result-box {
+      background: linear-gradient(135deg, #fff7ed 0%, #ffedd5 100%);
+      border: 2px solid var(--primary-border);
+      border-radius: 14px;
+      padding: 13px;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .sim-kcal-big { font-size: 2rem; font-weight: 900; color: var(--primary-dark); line-height: 1.1; font-variant-numeric: tabular-nums; }
+    .sim-formula-txt { font-size: 0.74rem; font-weight: 800; color: #7c2d12; }
+    .sim-sub-row { display: flex; justify-content: center; gap: 8px; flex-wrap: wrap; margin-top: 2px; }
+
+    .mini-drill-box {
+      background: var(--blue-light);
+      border: 1.5px dashed var(--blue);
+      border-radius: 12px;
+      padding: 11px;
+      font-size: 0.78rem;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+    .mini-drill-head { font-weight: 900; color: #0369a1; display: flex; justify-content: space-between; align-items: center; }
+    .mini-drill-btn {
+      background: #ffffff;
+      border: 1.5px solid var(--blue);
+      color: #0369a1;
+      border-radius: 8px;
+      padding: 6px 10px;
+      font-size: 0.74rem;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    /* 4色強度バッジ＆臨床制限フィルタ */
+    .mets-pill {
+      display: inline-block;
+      font-size: 0.7rem;
+      font-weight: 900;
+      padding: 2px 8px;
+      border-radius: 20px;
+      border: 1.5px solid;
+      white-space: nowrap;
+      font-variant-numeric: tabular-nums;
+    }
+    .mets-white  { background: var(--m-white-bg);  border-color: var(--m-white-bd);  color: var(--m-white-tx); }
+    .mets-blue   { background: var(--m-blue-bg);   border-color: var(--m-blue-bd);   color: var(--m-blue-tx); }
+    .mets-yellow { background: var(--m-yellow-bg); border-color: var(--m-yellow-bd); color: var(--m-yellow-tx); }
+    .mets-red    { background: var(--m-red-bg);    border-color: var(--m-red-bd);    color: var(--m-red-tx); }
+
+    .limit-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 5px; }
+    .limit-btn {
+      background: #f8fafc;
+      border: 1.5px solid var(--border);
+      border-radius: 10px;
+      padding: 7px 4px;
+      font-size: 0.69rem;
+      font-weight: 800;
+      color: var(--muted);
+      cursor: pointer;
+      text-align: center;
+      line-height: 1.25;
+    }
+    .limit-btn.active { background: var(--primary); border-color: var(--primary); color: #ffffff; }
+
+    .legend-4 {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 4px;
+      font-size: 0.64rem;
+      font-weight: 800;
+      text-align: center;
+    }
+    .legend-4 span { padding: 3px 2px; border-radius: 6px; border: 1px solid; }
+
+    .map-list { display: flex; flex-direction: column; gap: 6px; max-height: 390px; overflow-y: auto; padding-right: 2px; }
+    .map-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 10px;
+      border-radius: 10px;
+      border: 1.5px solid var(--border-light);
+      background: #ffffff;
+      font-size: 0.77rem;
+    }
+    .map-item.ok-bg { border-color: var(--success-border); background: #f0fdf4; }
+    .map-item.ng-bg { border-color: var(--danger-border); background: #fef2f2; opacity: 0.85; }
+    .map-left { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+    .map-name { font-weight: 800; color: var(--text); }
+    .map-cat { font-size: 0.67rem; color: var(--muted); font-weight: 700; }
+    .map-right { display: flex; align-items: center; gap: 5px; flex-shrink: 0; }
+    .judge-badge { font-size: 0.67rem; font-weight: 900; padding: 2px 7px; border-radius: 20px; }
+    .judge-badge.ok { background: var(--success-light); color: #15803d; border: 1px solid var(--success-border); }
+    .judge-badge.ng { background: var(--danger-light); color: #b91c1c; border: 1px solid var(--danger-border); }
+
+    /* コース選択・記録ピル */
+    .mode-list { display: flex; flex-direction: column; gap: 8px; }
+    .select-btn {
+      background: #f8fafc;
+      border: 2px solid var(--border);
+      border-radius: 11px;
+      padding: 11px 12px;
+      font-size: 0.82rem;
+      font-weight: 800;
+      color: var(--text);
+      cursor: pointer;
+      text-align: left;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+    .select-btn.selected { background: var(--primary-light); border-color: var(--primary); color: var(--primary-dark); }
+    .select-btn-left { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+    .select-btn .sub { font-size: 0.68rem; font-weight: 600; color: var(--muted); }
+    .record-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 0.69rem;
+      font-weight: 800;
+      padding: 3px 7px;
+      border-radius: 9px;
+      background: #e2e8f0;
+      color: var(--muted);
+      flex-shrink: 0;
+      font-variant-numeric: tabular-nums;
+    }
+    .record-pill.has-record { background: #ffffff; border: 1px solid var(--primary-border); color: var(--text); }
+    .mini-rank { display: inline-flex; align-items: center; justify-content: center; width: 18px; height: 18px; border-radius: 5px; font-size: 0.7rem; font-weight: 900; }
+    .rank-S { background: var(--gold-bg); color: var(--gold); border: 1px solid var(--gold-border); }
+    .rank-A { background: var(--primary-light); color: var(--primary); border: 1px solid var(--primary-border); }
+    .rank-B { background: var(--success-light); color: var(--success); border: 1px solid var(--success-border); }
+
+    .best-record { font-size: 0.75rem; font-weight: 700; color: var(--muted); text-align: center; }
+
+    /* ==========================================
+       プレイ共通UI
+       ========================================== */
+    .status-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: var(--card);
+      padding: 10px 14px;
+      border-radius: 12px;
+      font-size: 0.83rem;
+      font-weight: 800;
+      border: 1px solid var(--border-light);
+      font-variant-numeric: tabular-nums;
+    }
+    .combo-badge { color: var(--gold); }
+    .miss-badge { color: var(--danger); }
+
+    .progress-track { width: 100%; height: 8px; background: #cbd5e1; border-radius: 999px; overflow: hidden; }
+    .progress-fill { height: 100%; background: linear-gradient(90deg, #ea580c, #f97316); border-radius: 999px; transition: width 0.25s ease; }
+
+    .hint-toast {
+      min-height: 54px;
+      background: var(--danger-light);
+      border: 1px solid var(--danger-border);
+      color: #991b1b;
+      border-radius: 12px;
+      padding: 9px 12px;
+      font-size: 0.77rem;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      opacity: 0;
+      transition: opacity 0.2s;
+      line-height: 1.45;
+    }
+    .hint-toast.show { opacity: 1; }
+    .hint-toast.ok-toast { background: var(--success-light); border-color: var(--success-border); color: #166534; }
+
+    @keyframes shake {
+      0%, 100% { transform: translateX(0); }
+      20% { transform: translateX(-6px); }
+      40% { transform: translateX(6px); }
+      60% { transform: translateX(-4px); }
+      80% { transform: translateX(4px); }
+    }
+    .shake { animation: shake 0.36s ease-in-out; }
+
+    /* マッチング */
+    .board { display: grid; grid-template-columns: 0.92fr 1.33fr; gap: 8px; flex: 1; align-content: start; }
+    .column { display: flex; flex-direction: column; gap: 8px; }
+    .col-header { font-size: 0.71rem; text-align: center; color: var(--muted); font-weight: 800; }
+    .match-card {
+      background: var(--card);
+      border: 2px solid var(--border);
+      border-radius: 11px;
+      padding: 9px 7px;
+      min-height: 62px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      font-size: 0.79rem;
+      font-weight: 800;
+      cursor: pointer;
+      transition: transform 0.1s, opacity 0.25s;
+      user-select: none;
+      line-height: 1.3;
+    }
+    .match-card.answer-card { font-size: 0.72rem; font-weight: 700; }
+    .match-card.selected { border-color: var(--primary); background: var(--primary-light); color: var(--primary-dark); transform: scale(1.02); }
+    .match-card.correct { border-color: var(--success); background: var(--success-light); color: var(--success); opacity: 0; pointer-events: none; }
+    .match-card.wrong { border-color: var(--danger); background: var(--danger-light); color: var(--danger); animation: shake 0.35s; }
+
+    /* 高速仕分け */
+    .question-stage { flex: 1; display: flex; flex-direction: column; justify-content: center; gap: 12px; }
+    .prompt-card {
+      background: var(--card);
+      border: 2px solid var(--border-light);
+      border-radius: 18px;
+      padding: 22px 16px 24px;
+      min-height: 170px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      box-shadow: 0 5px 14px rgba(15,23,42,0.06);
+    }
+    .prompt-card.flash-ok { background: var(--success-light); border-color: var(--success); }
+    .prompt-card.flash-ng { background: var(--danger-light); border-color: var(--danger); animation: shake 0.36s; }
+    .category-pill { background: #f1f5f9; color: var(--muted); font-size: 0.71rem; font-weight: 800; padding: 3px 11px; border-radius: 20px; margin-bottom: 10px; border: 1px solid var(--border-light); }
+    .prompt-text { font-size: 1.02rem; font-weight: 900; color: var(--text); line-height: 1.5; }
+
+    .choice-row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .choice-btn {
+      border-radius: 14px;
+      padding: 15px 6px;
+      min-height: 88px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 3px;
+      cursor: pointer;
+      font-weight: 900;
+      text-align: center;
+    }
+    .choice-btn.btn-left { background: var(--success-light); border: 2.5px solid var(--success); color: #15803d; }
+    .choice-btn.btn-right { background: var(--danger-light); border: 2.5px solid var(--danger); color: #b91c1c; }
+    .choice-main { font-size: 0.94rem; }
+    .choice-sub { font-size: 0.67rem; font-weight: 700; opacity: 0.85; }
+    .key-guide { text-align: center; font-size: 0.69rem; color: var(--muted); font-weight: 600; }
+
+    /* ==========================================
+       タブ④：📖 まとめ図鑑（横書き崩れ完全防止）
+       ========================================== */
+    .rules-stack { display: flex; flex-direction: column; gap: 8px; }
+    .rule-card {
+      display: block;
+      background: #f8fafc;
+      border: 1px solid var(--border-light);
+      border-left: 4px solid var(--primary);
+      border-radius: 10px;
+      padding: 10px 12px;
+      font-size: 0.77rem;
+      line-height: 1.65;
+    }
+    .rule-title { display: block; color: var(--primary-dark); font-size: 0.81rem; font-weight: 900; margin-bottom: 4px; }
+    .rule-body { display: block; line-height: 1.72; color: var(--text-sub); }
+    .rule-body strong { display: inline; color: var(--primary-dark); font-weight: 900; }
+
+    .search-input { width: 100%; padding: 10px 12px; border-radius: 10px; border: 1px solid var(--border); font-size: 0.83rem; background: #f8fafc; margin-bottom: 8px; outline: none; }
+    .filter-chips { display: flex; gap: 5px; flex-wrap: wrap; margin-bottom: 9px; }
+    .filter-chip { background: #f8fafc; border: 1px solid var(--border); color: var(--muted); border-radius: 20px; padding: 5px 10px; font-size: 0.69rem; font-weight: 800; cursor: pointer; }
+    .filter-chip.active { background: var(--primary); border-color: var(--primary); color: #ffffff; }
+
+    .cheat-list { display: flex; flex-direction: column; gap: 6px; }
+    .cheat-item {
+      background: var(--card);
+      border: 1px solid var(--border-light);
+      border-radius: 10px;
+      padding: 8px 10px;
+      font-size: 0.76rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .group-card { background: var(--primary-light); border: 1.5px dashed var(--primary); border-radius: 12px; padding: 10px 12px; margin-bottom: 8px; font-size: 0.78rem; }
+    .group-card:last-child { margin-bottom: 0; }
+    .group-q { font-weight: 800; margin-bottom: 6px; color: #7c2d12; }
+    .toggle-answer-btn { background: #ffffff; border: 1px solid var(--primary); color: var(--primary-dark); border-radius: 8px; padding: 5px 11px; font-size: 0.75rem; font-weight: 800; cursor: pointer; }
+    .group-ans { display: none; margin-top: 8px; padding-top: 8px; border-top: 1px solid var(--primary-border); color: #7c2d12; line-height: 1.52; }
+    .group-ans.open { display: block; }
+
+    /* リザルト */
+    .result-hero { text-align: center; padding: 15px; background: var(--card); border-radius: 14px; border: 1px solid var(--border-light); }
+    .new-record-badge { display: inline-block; background: var(--gold-bg); color: var(--gold); border: 1px solid var(--gold-border); font-size: 0.73rem; font-weight: 800; padding: 3px 10px; border-radius: 20px; margin-bottom: 5px; }
+    .rank-badge { display: inline-block; font-size: 2.8rem; font-weight: 900; line-height: 1.05; margin: 4px 0; }
+    .rank-badge.S { color: #d97706; }
+    .rank-badge.A { color: #ea580c; }
+    .rank-badge.B { color: #16a34a; }
+    .stats-row { display: flex; justify-content: space-around; margin-top: 10px; padding-top: 10px; border-top: 1px solid #f1f5f9; font-size: 0.77rem; color: var(--muted); }
+    .stats-row strong { display: block; font-size: 0.96rem; color: var(--text); margin-top: 2px; }
+    .review-item { border-bottom: 1px solid var(--border-light); padding: 8px 0; font-size: 0.77rem; line-height: 1.5; }
+    .review-item:last-child { border-bottom: none; padding-bottom: 0; }
+    .review-name { font-weight: 900; font-size: 0.84rem; color: var(--danger); margin-bottom: 2px; }
+    .perfect-box { background: var(--success-light); border: 1px solid var(--success-border); color: #166534; border-radius: 12px; padding: 12px; text-align: center; font-size: 0.83rem; font-weight: 800; }
+
+    /* ==========================================
+       国家試験 過去問オーバーレイ（全24問）
+       ========================================== */
+    .kokushi-overlay { position: fixed; inset: 0; background: var(--bg); z-index: 1000; display: none; overflow-y: auto; -webkit-overflow-scrolling: touch; }
+    .kokushi-overlay.open { display: block; }
+    .kokushi-inner { max-width: 540px; margin: 0 auto; min-height: 100vh; padding: 14px 12px 28px; display: flex; flex-direction: column; gap: 12px; }
+    .kokushi-view { display: none; flex-direction: column; gap: 12px; flex: 1; }
+    .kokushi-view.active { display: flex; }
+
+    .kokushi-hero-card { background: linear-gradient(135deg, #fffbeb 0%, #fef3c7 100%); border: 2px solid #f59e0b; border-radius: 16px; padding: 15px; display: flex; flex-direction: column; gap: 9px; }
+    .kokushi-hero-title { font-size: 0.98rem; font-weight: 900; color: #92400e; margin: 0; }
+    .kokushi-progress-row { display: flex; justify-content: space-between; font-size: 0.78rem; font-weight: 800; color: #92400e; }
+    .kokushi-progress-track { width: 100%; height: 10px; background: rgba(255,255,255,0.85); border-radius: 999px; overflow: hidden; border: 1px solid #fcd34d; }
+    .kokushi-progress-fill { height: 100%; background: linear-gradient(90deg, #f59e0b, #d97706); border-radius: 999px; transition: width 0.3s ease; }
+
+    .kokushi-course-btn {
+      width: 100%;
+      background: var(--card);
+      border: 2px solid var(--border-light);
+      border-radius: 13px;
+      padding: 11px 13px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      cursor: pointer;
+      text-align: left;
+    }
+    .kokushi-course-btn:disabled { opacity: 0.45; cursor: not-allowed; background: #f1f5f9; }
+    .kokushi-course-btn.primary-course { border-color: #f59e0b; background: #fffbeb; }
+    .kokushi-course-btn.weak-course { border-color: #ea580c; background: #fff7ed; }
+    .kokushi-course-main { font-size: 0.87rem; font-weight: 900; color: var(--text); display: block; }
+    .kokushi-course-sub { font-size: 0.69rem; font-weight: 700; color: var(--muted); display: block; margin-top: 2px; }
+
+    .kokushi-play-header { display: flex; justify-content: space-between; align-items: center; gap: 6px; background: var(--card); border: 1px solid var(--border-light); border-radius: 12px; padding: 9px 12px; font-size: 0.79rem; font-weight: 800; }
+    .kokushi-meta-group { display: flex; align-items: center; gap: 5px; flex-wrap: wrap; }
+    .kokushi-meta-badge { background: #fef3c7; color: #92400e; border: 1px solid #fcd34d; padding: 2px 8px; border-radius: 8px; font-size: 0.71rem; font-weight: 900; }
+    .kokushi-type-badge { padding: 2px 8px; border-radius: 8px; font-size: 0.69rem; font-weight: 900; }
+    .kokushi-type-badge.single { background: var(--primary-light); color: var(--primary-dark); border: 1px solid var(--primary-border); }
+    .kokushi-type-badge.multi { background: #fee2e2; color: #dc2626; border: 1px solid #fca5a5; }
+    .kokushi-cat-badge { padding: 2px 7px; border-radius: 8px; font-size: 0.68rem; font-weight: 900; background: #f1f5f9; color: #334155; }
+
+    .kokushi-question-card { background: var(--card); border: 1px solid var(--border-light); border-radius: 14px; padding: 14px; }
+    .kokushi-question-text { font-size: 0.94rem; font-weight: 800; line-height: 1.56; margin: 0; }
+
+    .kokushi-choices-list { display: flex; flex-direction: column; gap: 8px; }
+    .kokushi-choice-btn {
+      width: 100%;
+      background: var(--card);
+      border: 2px solid var(--border);
+      border-radius: 12px;
+      padding: 11px 12px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-align: left;
+      cursor: pointer;
+      color: var(--text);
+      font-size: 0.84rem;
+      font-weight: 700;
+      line-height: 1.4;
+    }
+    .kokushi-choice-btn:disabled { cursor: default; }
+    .kokushi-choice-num { width: 26px; height: 26px; border-radius: 50%; background: #f1f5f9; color: var(--muted); font-size: 0.77rem; font-weight: 900; display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0; border: 1px solid var(--border); }
+    .kokushi-choice-btn.selected { border-color: var(--primary); background: var(--primary-light); color: var(--primary-dark); }
+    .kokushi-choice-btn.selected .kokushi-choice-num { background: var(--primary); color: #ffffff; border-color: var(--primary); }
+    .kokushi-choice-btn.is-correct { border-color: var(--success); background: var(--success-light); color: #166534; }
+    .kokushi-choice-btn.is-correct .kokushi-choice-num { background: var(--success); color: #ffffff; border-color: var(--success); }
+    .kokushi-choice-btn.is-wrong { border-color: var(--danger); background: var(--danger-light); color: #991b1b; }
+    .kokushi-choice-btn.is-wrong .kokushi-choice-num { background: var(--danger); color: #ffffff; border-color: var(--danger); }
+
+    .kokushi-explain-card { background: var(--card); border-radius: 14px; padding: 14px; border: 2px solid var(--border-light); display: none; flex-direction: column; gap: 10px; }
+    .kokushi-explain-card.open { display: flex; }
+    .kokushi-explain-card.ok { border-color: var(--success-border); background: #f0fdf4; }
+    .kokushi-explain-card.ng { border-color: var(--danger-border); background: #fef2f2; }
+    .kokushi-judge-title { font-size: 1rem; font-weight: 900; display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+    .kokushi-judge-title.ok { color: #15803d; }
+    .kokushi-judge-title.ng { color: #b91c1c; }
+    .kokushi-point-box { background: #ffffff; border-radius: 10px; padding: 10px 11px; border: 1px solid var(--border-light); font-size: 0.8rem; line-height: 1.54; }
+    .kokushi-next-btn { background: linear-gradient(135deg, #f59e0b, #d97706); color: #ffffff; border: none; border-radius: 12px; padding: 13px; font-size: 0.92rem; font-weight: 900; cursor: pointer; width: 100%; }
+
+    footer { text-align: center; padding: 20px 10px 8px; color: #64748b; font-size: 12px; margin-top: auto; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <!-- ヘッダー -->
+    <header class="hero-header">
+      <div>
+        <h1>🔥 代謝・METsマスター</h1>
+        <span class="header-sub">基礎代謝・RQ・SDA・2024改訂METs・国試24問</span>
+      </div>
+      <button id="soundToggle" class="sound-btn" type="button">🔊 音 ON</button>
+    </header>
+
+    <!-- ==========================================
+         1. トップ画面
+         ========================================== -->
+    <section id="startScreen" class="screen active">
+      <!-- 国試過去問ゴールドバナー -->
+      <button id="kokushiEntryBtn" class="kokushi-banner-btn" type="button">
+        <div class="kokushi-banner-top">
+          <span class="kokushi-banner-left">
+            <span>🎓 国家試験 過去問モード（全24問収録）</span>
+            <span id="kokushiEntryBadge" class="kokushi-banner-sub">クリア 0/24問・弱点 0問</span>
+          </span>
+          <span>▶</span>
+        </div>
+        <div class="kokushi-mini-track">
+          <div id="kokushiEntryMiniBar" class="kokushi-mini-fill" style="width: 0%;"></div>
+        </div>
+      </button>
+
+      <!-- 1段4等分 sticky タブ -->
+      <nav class="game-tabs" aria-label="学習モード切替">
+        <button id="tabVisualBtn" class="game-tab-btn active" type="button"><span class="tab-icon">📊</span><span class="tab-label">図解＆計算</span></button>
+        <button id="tabMatchBtn" class="game-tab-btn" type="button"><span class="tab-icon">⚡</span><span class="tab-label">マッチング</span></button>
+        <button id="tabSortBtn" class="game-tab-btn" type="button"><span class="tab-icon">🎯</span><span class="tab-label">高速仕分け</span></button>
+        <button id="tabSummaryBtn" class="game-tab-btn" type="button"><span class="tab-icon">📖</span><span class="tab-label">まとめ図鑑</span></button>
+      </nav>
+
+      <!-- ==========================================
+           タブ①：📊 図解＆METsシミュレーター（3サブモード）
+           ========================================== -->
+      <div id="panelVisual" class="tab-panel active">
+        <div class="sub-pills-3">
+          <button id="subIndexBtn" class="sub-pill-btn active" type="button">⚖️ 指標・RQ・SDA</button>
+          <button id="subCalcBtn" class="sub-pill-btn" type="button">🧮 計算シミュ</button>
+          <button id="subMapBtn" class="sub-pill-btn" type="button">🚦 強度別マップ</button>
+        </div>
+
+        <!-- サブ1：⚖️ 代謝3大指標＆RQ・SDA図解 -->
+        <div id="viewIndex" class="stage-card">
+          <div style="font-size:0.78rem; font-weight:900; color:var(--primary-dark);">① 基礎代謝量(BM) vs 安静時代謝量(1MET)</div>
+          <div class="svg-box">
+            <svg viewBox="0 0 360 150" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="基礎代謝量と安静時代謝量の対比図">
+              <!-- 左：基礎代謝量（BM） -->
+              <rect x="8" y="10" width="164" height="130" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5" />
+              <text x="90" y="28" text-anchor="middle" font-size="9.5" font-weight="900" fill="#0369a1">基礎代謝量（BM）</text>
+              <!-- 仰臥位イラスト -->
+              <line x1="34" y1="68" x2="146" y2="68" stroke="#94a3b8" stroke-width="3" stroke-linecap="round" />
+              <circle cx="52" cy="58" r="7" fill="#0284c7" />
+              <line x1="60" y1="62" x2="132" y2="62" stroke="#0284c7" stroke-width="6" stroke-linecap="round" />
+              <text x="90" y="88" text-anchor="middle" font-size="8.2" font-weight="800" fill="#334155">早朝・空腹・覚醒・安静・背臥位</text>
+              <rect x="26" y="98" width="128" height="30" rx="7" fill="#e0f2fe" stroke="#7dd3fc" />
+              <text x="90" y="111" text-anchor="middle" font-size="8.2" font-weight="900" fill="#0369a1">RMRの基準になる！</text>
+              <text x="90" y="123" text-anchor="middle" font-size="7.4" font-weight="700" fill="#0c4a6e">体表面積に比例</text>
+
+              <!-- 比較矢印 -->
+              <text x="180" y="72" text-anchor="middle" font-size="11" font-weight="900" fill="#ea580c">＜</text>
+              <text x="180" y="85" text-anchor="middle" font-size="6.8" font-weight="900" fill="#ea580c">+約20%</text>
+
+              <!-- 右：安静時代謝量（1MET） -->
+              <rect x="188" y="10" width="164" height="130" rx="12" fill="#fff7ed" stroke="#fdba74" stroke-width="1.8" />
+              <text x="270" y="28" text-anchor="middle" font-size="9.5" font-weight="900" fill="#c2410c">安静時代謝量（1 MET）</text>
+              <!-- 座位イラスト -->
+              <rect x="256" y="54" width="22" height="16" fill="#cbd5e1" rx="2" />
+              <circle cx="264" cy="40" r="7" fill="#ea580c" />
+              <line x1="264" y1="48" x2="264" y2="62" stroke="#ea580c" stroke-width="5" stroke-linecap="round" />
+              <line x1="264" y1="62" x2="246" y2="62" stroke="#ea580c" stroke-width="4" stroke-linecap="round" />
+              <line x1="246" y1="62" x2="246" y2="74" stroke="#ea580c" stroke-width="4" stroke-linecap="round" />
+              <text x="270" y="88" text-anchor="middle" font-size="8.2" font-weight="800" fill="#7c2d12">安静座位（姿勢筋緊張＋SDA）</text>
+              <rect x="200" y="98" width="140" height="30" rx="7" fill="#ffedd5" stroke="#f97316" />
+              <text x="270" y="111" text-anchor="middle" font-size="8.2" font-weight="900" fill="#c2410c">METsの基準（座位！）</text>
+              <text x="270" y="123" text-anchor="middle" font-size="7.4" font-weight="800" fill="#9a3412">酸素 3.5 mL/kg/分</text>
+            </svg>
+          </div>
+
+          <div class="formula-grid">
+            <div class="formula-box">
+              <div class="formula-head">🔥 METs（代謝当量）</div>
+              <div><strong>作業時代謝量 ÷ 安静時代謝量</strong><br>※差ではなく<strong>比</strong>！安静<strong>座位</strong>基準</div>
+            </div>
+            <div class="formula-box blue">
+              <div class="formula-head">📐 RMR（エネルギー代謝率）</div>
+              <div><strong>労作代謝量 ÷ 基礎代謝量</strong><br>＝(作業時−安静時)÷基礎代謝量</div>
+            </div>
+          </div>
+
+          <div style="font-size:0.78rem; font-weight:900; color:var(--primary-dark); margin-top:2px;">② 呼吸商（RQ = CO2排出量 ÷ O2消費量）タップ解説</div>
+          <div class="rq-btns">
+            <button class="rq-btn" type="button" data-rq="u07">0.7以下<br>糖新生</button>
+            <button class="rq-btn" type="button" data-rq="07">0.7<br>脂質</button>
+            <button class="rq-btn" type="button" data-rq="08">0.8<br>蛋白質</button>
+            <button class="rq-btn active" type="button" data-rq="10">1.0<br>糖質</button>
+            <button class="rq-btn" type="button" data-rq="o10">1.0以上<br>脂質合成</button>
+          </div>
+          <div id="rqDetailBox" class="detail-card"></div>
+
+          <div style="font-size:0.78rem; font-weight:900; color:var(--primary-dark); margin-top:2px;">③ 特異動的作用（SDA / 食事性熱産生）</div>
+          <div style="display:flex; flex-direction:column; gap:6px;">
+            <div class="sda-row">
+              <span style="color:#dc2626;">蛋白質</span>
+              <div class="bar-track"><div class="bar-fill" style="width:96%; background:#ef4444;"></div></div>
+              <span style="color:#dc2626; text-align:right;">約30%</span>
+            </div>
+            <div class="sda-row">
+              <span style="color:#ea580c;">糖質</span>
+              <div class="bar-track"><div class="bar-fill" style="width:20%; background:#f97316;"></div></div>
+              <span style="color:#ea580c; text-align:right;">約6%</span>
+            </div>
+            <div class="sda-row">
+              <span style="color:#0284c7;">脂質</span>
+              <div class="bar-track"><div class="bar-fill" style="width:13%; background:#0284c7;"></div></div>
+              <span style="color:#0284c7; text-align:right;">約4%</span>
+            </div>
+          </div>
+
+          <div style="font-size:0.78rem; font-weight:900; color:var(--primary-dark); margin-top:2px;">④ 基礎代謝量（BM）の変動因子</div>
+          <div class="bm-grid">
+            <div class="bm-mini"><strong>体表面積に比例：</strong>同性・同年齢なら体重ではなく体表面積に比例（約1000kcal/m²）。</div>
+            <div class="bm-mini"><strong>体温上昇で増加：</strong>+1℃で約<strong>13%増</strong>、37→40℃で約<strong>33%増</strong>。</div>
+            <div class="bm-mini"><strong>年齢・性別：</strong><strong>1〜2歳で最大</strong>→加齢で低下。<strong>男性＞女性</strong>（筋量差）。</div>
+            <div class="bm-mini"><strong>増減因子：</strong>甲状腺ホルモン・アドレナリン・寒冷・怒りで<strong>↑</strong>、睡眠・飢餓で<strong>↓</strong>。</div>
+          </div>
+        </div>
+
+        <!-- サブ2：🧮 消費カロリー＆METs計算シミュレーター -->
+        <div id="viewCalc" class="stage-card" style="display:none;">
+          <div class="sim-field">
+            <div class="sim-label-row">
+              <span>🏃 活動を選ぶ（2024改訂・厚労省表）</span>
+              <span id="simMetsBadge" class="mets-pill mets-yellow">3.0 METs</span>
+            </div>
+            <select id="simActivitySelect" class="sim-select"></select>
+          </div>
+
+          <div class="sim-field">
+            <div class="sim-label-row">
+              <span>⚖️ 体重</span>
+              <span id="simWeightVal" class="sim-val-badge">55 kg</span>
+            </div>
+            <input id="simWeightRange" class="sim-range" type="range" min="30" max="100" step="1" value="55">
+          </div>
+
+          <div class="sim-field">
+            <div class="sim-label-row">
+              <span>⏱ 活動時間</span>
+              <span id="simMinVal" class="sim-val-badge">30 分（0.50時間）</span>
+            </div>
+            <input id="simMinRange" class="sim-range" type="range" min="5" max="180" step="5" value="30">
+          </div>
+
+          <div class="sim-result-box">
+            <div style="font-size:0.75rem; font-weight:800; color:#9a3412;">推定消費エネルギー</div>
+            <div id="simKcalBig" class="sim-kcal-big">82.5 kcal</div>
+            <div id="simFormulaTxt" class="sim-formula-txt">3.0 METs × 55 kg × 0.50 h</div>
+            <div class="sim-sub-row">
+              <span id="simOnigiriBadge" class="mets-pill mets-white">🍙 おにぎり 約0.5個分</span>
+              <span id="simLimitHint" class="mets-pill mets-blue">❤️ 3METs制限 OK</span>
+            </div>
+          </div>
+
+          <!-- 国試逆算ミニ練習 -->
+          <div class="mini-drill-box">
+            <div class="mini-drill-head">
+              <span>✏️ 国試逆算ミニ練習</span>
+              <button id="nextDrillBtn" class="mini-drill-btn" type="button">🔄 別の問題</button>
+            </div>
+            <div id="drillQuestion" style="font-weight:800; color:#0c4a6e;"></div>
+            <div style="display:flex; gap:6px; align-items:center;">
+              <button id="toggleDrillAnsBtn" class="mini-drill-btn" type="button">💡 計算式と答えを見る</button>
+            </div>
+            <div id="drillAnswer" style="display:none; background:#ffffff; padding:8px 10px; border-radius:8px; border:1px solid var(--blue-border); font-weight:800; color:#0369a1;"></div>
+          </div>
+        </div>
+
+        <!-- サブ3：🚦 強度別METsマップ（4色カラー＆臨床制限フィルタ） -->
+        <div id="viewMap" class="stage-card" style="display:none;">
+          <div style="font-size:0.76rem; font-weight:900; color:var(--primary-dark);">臨床制限フィルタ（ワンタップ判定）</div>
+          <div class="limit-row">
+            <button id="limAllBtn" class="limit-btn active" type="button">すべて表示</button>
+            <button id="lim3Btn" class="limit-btn" type="button">❤️ 心不全<br>3METs制限</button>
+            <button id="lim7Btn" class="limit-btn" type="button">🫀 心筋梗塞後<br>7METs制限</button>
+          </div>
+          <div class="legend-4">
+            <span class="mets-white">白 1.0〜1.5</span>
+            <span class="mets-blue">青 1.6〜2.9</span>
+            <span class="mets-yellow">黄 3.0〜5.9</span>
+            <span class="mets-red">赤 6.0〜</span>
+          </div>
+          <div id="metsMapList" class="map-list"></div>
+        </div>
+      </div>
+
+      <!-- ==========================================
+           タブ②：⚡ マッチング（全30ペア）
+           ========================================== -->
+      <div id="panelMatch" class="tab-panel">
+        <div class="section-card">
+          <p class="section-title">コースを選ぶ（全30ペア・5ペアずつ出題）</p>
+          <div id="matchCourseList" class="mode-list"></div>
+        </div>
+        <button id="startMatchBtn" class="primary-btn" type="button">マッチングをスタート！</button>
+        <button id="weakMatchBtn" class="weak-btn" type="button" style="display:none;">
+          🔥 弱点だけ復習（<span id="weakMatchCount">0</span>ペア）
+        </button>
+        <div id="matchBestText" class="best-record"></div>
+      </div>
+
+      <!-- ==========================================
+           タブ③：🎯 高速仕分け（2コース）
+           ========================================== -->
+      <div id="panelSort" class="tab-panel">
+        <div class="section-card">
+          <p class="section-title">コースを選ぶ（2コース・計34問）</p>
+          <div id="sortCourseList" class="mode-list"></div>
+        </div>
+        <button id="startSortBtn" class="primary-btn" type="button">高速仕分けをスタート！</button>
+        <button id="weakSortBtn" class="weak-btn" type="button" style="display:none;">
+          🔥 弱点だけ復習（<span id="weakSortCount">0</span>問）
+        </button>
+        <div id="sortBestText" class="best-record"></div>
+      </div>
+
+      <!-- ==========================================
+           タブ④：📖 まとめ図鑑（チートシート）
+           ========================================== -->
+      <div id="panelSummary" class="tab-panel">
+        <div class="section-card" style="padding:12px;">
+          <p class="section-title">① 代謝・METs 国試の5大鉄則カード</p>
+          <div class="rules-stack">
+            <div class="rule-card">
+              <div class="rule-title">① 基礎代謝量（BM）vs 安静時代謝量</div>
+              <div class="rule-body">
+                <strong>BM</strong>＝早朝・空腹・覚醒・安静・<strong>背臥位</strong>で計測。<strong>安静時代謝量</strong>＝<strong>安静座位</strong>（姿勢保持筋緊張＋SDAを含みBMより約20%大きい・<strong>1MET＝酸素3.5mL/kg/分</strong>）。
+              </div>
+            </div>
+            <div class="rule-card">
+              <div class="rule-title">② METs vs RMR（エネルギー代謝率）の計算式</div>
+              <div class="rule-body">
+                <strong>METs</strong>＝作業時代謝量 ÷ <strong>安静時代謝量</strong>（差ではなく<strong>比</strong>！）。<strong>RMR</strong>＝労作代謝量 ÷ <strong>基礎代謝量</strong>＝(作業時−安静時)÷基礎代謝量。消費kcal＝<strong>METs × 体重(kg) × 時間(h)</strong>。
+              </div>
+            </div>
+            <div class="rule-card">
+              <div class="rule-title">③ 基礎代謝量（BM）の変動因子</div>
+              <div class="rule-body">
+                同性・同年齢なら<strong>体表面積に比例</strong>（体重ではない！）。体温+1℃で<strong>+13%</strong>（37→40℃で<strong>+33%</strong>）。<strong>1〜2歳で最大</strong>、男性＞女性、睡眠・飢餓で減少、甲状腺ホルモン・アドレナリン・寒冷で上昇。
+              </div>
+            </div>
+            <div class="rule-card">
+              <div class="rule-title">④ 呼吸商（RQ）と特異動的作用（SDA）の数値</div>
+              <div class="rule-body">
+                <strong>RQ</strong>（CO2/O2）＝<strong>糖質1.0</strong>・蛋白質0.8・<strong>脂質0.7</strong>（脂質燃焼↑で低下）。<strong>SDA</strong>（食事性熱産生）＝<strong>蛋白質(約30%) ＞ 糖質(6%) ＞ 脂質(4%)</strong>。
+              </div>
+            </div>
+            <div class="rule-card">
+              <div class="rule-title">⑤ 糖質代謝・解糖系（嫌気的）vs 有酸素系</div>
+              <div class="rule-body">
+                嫌気的代謝（解糖系）は細胞質でグルコースから<strong>ピルビン酸</strong>→<strong>乳酸</strong>とATP2分子を生成。糖質代謝の補酵素は<strong>ビタミンB1</strong>。<strong>20分以上の有酸素運動</strong>では糖質より<strong>脂質（脂肪酸）</strong>利用が増加。
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="section-card" style="padding:12px;">
+          <p class="section-title">
+            <span>② 臨床・国試頻出METs早見表（2024改訂・厚労省表）</span>
+            <span id="summaryCountText" style="color:var(--primary);">36項目</span>
+          </p>
+          <input id="summarySearch" class="search-input" type="search" placeholder="キーワード検索（例：歩行、掃除、入浴、階段、ゲーム…）">
+          <div id="summaryFilters" class="filter-chips"></div>
+          <div id="cheatList" class="cheat-list"></div>
+        </div>
+
+        <div class="section-card" style="padding:12px;">
+          <p class="section-title">③ 👥 グループ学習「ひとこと解説お題」（3問）</p>
+          <div id="summaryGroupTopics"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==========================================
+         2. プレイ画面（⚡ マッチング）
+         ========================================== -->
+    <section id="matchPlayScreen" class="screen">
+      <div class="status-bar">
+        <span>⏱ <span id="matchTimer">0.0</span>秒</span>
+        <span>残り <span id="matchRemaining">0</span>ペア</span>
+        <span class="combo-badge">🔥 <span id="matchCombo">0</span>連続</span>
+      </div>
+      <div class="progress-track"><div id="matchProgressBar" class="progress-fill" style="width:0%;"></div></div>
+      <div class="board">
+        <div class="column"><div class="col-header">用語・活動</div><div id="matchLeftCol" class="column"></div></div>
+        <div class="column"><div class="col-header">特徴・METs目安</div><div id="matchRightCol" class="column"></div></div>
+      </div>
+      <div id="matchHintToast" class="hint-toast"></div>
+      <button id="quitMatchBtn" class="secondary-btn" type="button">タイトルに戻る</button>
+    </section>
+
+    <!-- ==========================================
+         3. プレイ画面（🎯 高速仕分け）
+         ========================================== -->
+    <section id="sortPlayScreen" class="screen">
+      <div class="status-bar">
+        <span>⏱ <span id="sortTimer">0.0</span>秒</span>
+        <span>問題 <span id="sortProgress">1 / 16</span></span>
+        <span class="miss-badge">ミス <span id="sortMiss">0</span>回</span>
+      </div>
+      <div class="progress-track"><div id="sortProgressBar" class="progress-fill" style="width:0%;"></div></div>
+      <div class="question-stage">
+        <div id="sortPromptCard" class="prompt-card">
+          <span id="sortCatPill" class="category-pill">仕分け</span>
+          <div id="sortPromptText" class="prompt-text">問題文</div>
+        </div>
+        <div id="sortChoiceWrap" class="choice-row-2"></div>
+        <div class="key-guide">PCはキーボードの「←」「→」キーでも操作できます</div>
+      </div>
+      <div id="sortHintToast" class="hint-toast"></div>
+      <button id="quitSortBtn" class="secondary-btn" type="button">タイトルに戻る</button>
+    </section>
+
+    <!-- ==========================================
+         4. 共通リザルト画面
+         ========================================== -->
+    <section id="resultScreen" class="screen">
+      <div class="result-hero">
+        <div id="newRecordBadge" class="new-record-badge" style="display:none;">🎉 ベスト記録更新！</div>
+        <div style="font-size:0.78rem; font-weight:700; color:var(--muted);">クリアランク</div>
+        <div id="rankBadge" class="rank-badge S">S</div>
+        <div id="resultSub" style="font-size:0.83rem; font-weight:800;"></div>
+        <div class="stats-row">
+          <div>クリアタイム<strong id="finalTime">0.0秒</strong></div>
+          <div>ミス回数<strong id="finalMiss">0回</strong></div>
+          <div><span id="finalThirdLabel">正答率</span><strong id="finalThirdValue">100%</strong></div>
+        </div>
+      </div>
+      <div class="section-card">
+        <p id="reviewSectionTitle" class="section-title">今回ミスした項目</p>
+        <div id="reviewList"></div>
+      </div>
+      <button id="retryBtn" class="primary-btn" type="button">もう一度チャレンジ</button>
+      <button id="backHomeBtn" class="secondary-btn" type="button">タイトルに戻る</button>
+    </section>
+
+    <footer>&copy;Created by Shunsuke Usui</footer>
+  </div>
+
+  <!-- ==========================================
+       5. 国家試験 過去問モード（全24問・全画面オーバーレイ）
+       ========================================== -->
+  <div id="kokushiOverlay" class="kokushi-overlay" role="dialog" aria-modal="true" aria-label="国家試験過去問モード">
+    <div class="kokushi-inner">
+      <div id="kokushiStartView" class="kokushi-view active">
+        <button id="kokushiCloseBtn" class="secondary-btn" type="button">← 基礎学習に戻る</button>
+        <div class="kokushi-hero-card">
+          <h2 class="kokushi-hero-title">🎓 国家試験 過去問モード（代謝・METs 全24問）</h2>
+          <div class="kokushi-progress-row">
+            <span id="kokushiStartProgressText">クリア済 0 / 24問</span>
+            <span id="kokushiStartProgressPct">0%</span>
+          </div>
+          <div class="kokushi-progress-track">
+            <div id="kokushiStartProgressBar" class="kokushi-progress-fill" style="width:0%;"></div>
+          </div>
+        </div>
+        <div class="section-card" style="display:flex; flex-direction:column; gap:7px;">
+          <p class="section-title" style="margin-bottom:2px;">コースを選ぶ</p>
+          <button id="kBtnAll" class="kokushi-course-btn primary-course" type="button"><div><span class="kokushi-course-main">🔥 全24問ミックス</span><span class="kokushi-course-sub">基礎代謝・METs・RMR・糖質代謝を完全制覇</span></div><span>▶</span></button>
+          <button id="kBtnBm" class="kokushi-course-btn" type="button"><div><span class="kokushi-course-main">🔬 基礎代謝・RQ・SDA（10問）</span><span class="kokushi-course-sub">体表面積・体温・食事性熱産生・安静時代謝</span></div><span>▶</span></button>
+          <button id="kBtnMets" class="kokushi-course-btn" type="button"><div><span class="kokushi-course-main">⚡ METs・RMR・計算・臨床（10問）</span><span class="kokushi-course-sub">3METs制限・7METs指導・逆算計算・RMR公式</span></div><span>▶</span></button>
+          <button id="kBtnGlyco" class="kokushi-course-btn" type="button"><div><span class="kokushi-course-main">🧪 糖質・嫌気的・有酸素代謝（4問）</span><span class="kokushi-course-sub">ピルビン酸・乳酸・ビタミンB1・有酸素脂質利用</span></div><span>▶</span></button>
+          <button id="kBtnWeak" class="kokushi-course-btn weak-course" type="button" disabled><div><span class="kokushi-course-main">⚠️ 弱点だけ復習（<span id="kWeakCount">0</span>問）</span><span class="kokushi-course-sub">正解すると自動で弱点リストから解除</span></div><span>▶</span></button>
+        </div>
+      </div>
+
+      <div id="kokushiPlayView" class="kokushi-view">
+        <div class="kokushi-play-header">
+          <div class="kokushi-meta-group">
+            <span id="kMetaBadge" class="kokushi-meta-badge">第54回 午前 69</span>
+            <span id="kCatBadge" class="kokushi-cat-badge">基礎代謝</span>
+            <span id="kTypeBadge" class="kokushi-type-badge single">1つ選べ</span>
+          </div>
+          <span id="kPlayProgress" style="color:var(--muted);">1 / 24</span>
+        </div>
+        <div class="kokushi-question-card">
+          <p id="kQuestionText" class="kokushi-question-text"></p>
+        </div>
+        <div id="kChoicesList" class="kokushi-choices-list"></div>
+        <button id="kSubmitBtn" class="primary-btn" type="button" disabled>解答を決定</button>
+        <div id="kExplainCard" class="kokushi-explain-card">
+          <div id="kJudgeTitle" class="kokushi-judge-title"></div>
+          <div id="kPointBox" class="kokushi-point-box"></div>
+          <button id="kNextBtn" class="kokushi-next-btn" type="button">次の問題へ ▶</button>
+        </div>
+        <button id="kQuitBtn" class="secondary-btn" type="button">過去問トップに戻る</button>
+      </div>
+
+      <div id="kokushiResultView" class="kokushi-view">
+        <div class="result-hero">
+          <div style="font-size:0.8rem; font-weight:700; color:var(--muted);">国試過去問 チャレンジ結果</div>
+          <div id="kRankBadge" class="rank-badge S">S</div>
+          <div id="kResultSub" style="font-size:0.84rem; font-weight:800;"></div>
+          <div class="stats-row">
+            <div>正答数<strong id="kFinalScore">0 / 24問</strong></div>
+            <div>正答率<strong id="kFinalRate">0%</strong></div>
+            <div>累計クリア<strong id="kFinalCleared">0 / 24問</strong></div>
+          </div>
+        </div>
+        <div class="section-card">
+          <p id="kMissTitle" class="section-title">今回間違えた問題</p>
+          <div id="kMissList"></div>
+        </div>
+        <button id="kResultWeakBtn" class="weak-btn" type="button" style="display:none;">⚠️ 今回の間違いを復習（<span id="kResultWeakCount">0</span>問）</button>
+        <button id="kToTopBtn" class="kokushi-next-btn" type="button">過去問トップへ</button>
+        <button id="kResultBackBtn" class="secondary-btn" type="button">← 基礎学習に戻る</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    /* =========================================================================
+       1. マスターデータ（RQ・2024改訂METs活動リスト・逆算ドリル・マッチング・仕分け）
+       ========================================================================= */
+    const RQ_INFO = {
+      u07: "<strong>RQ 0.7以下（糖新生）：</strong>脂質から糖質が合成されている（糖新生）状態では、酸素消費に対して二酸化炭素排出が少なくなり0.7を下回る。",
+      "07": "<strong>RQ 0.7（脂質燃焼）：</strong>脂質のみが燃焼しているときの呼吸商。20分以上の有酸素運動や飢餓時は脂質利用が増え、RQは0.7に近づく。",
+      "08": "<strong>RQ 0.8（蛋白質・混合食）：</strong>蛋白質のみが燃焼すると約0.8。通常の混合食を食べている安静時の呼吸商もおよそ0.8〜0.85。",
+      "10": "<strong>RQ 1.0（糖質燃焼）：</strong>糖質のみが燃焼しているときの呼吸商（C6H12O6 + 6O2 → 6CO2 + 6H2O なので 6÷6＝1.0）。",
+      o10: "<strong>RQ 1.0以上（脂質合成）：</strong>過食などで糖質から脂質が合成されている状態や、過換気時には1.0を超える。"
+    };
+
+    // 2024年改訂版＆厚労省メッツ表ベースの厳選36活動
+    const METS_ACTIVITIES = [
+      { name:"睡眠・安静臥床・安静座位（基準）", mets:1.0, cat:"不活動・安静" },
+      { name:"座位：ビデオゲーム（コントローラー）", mets:1.3, cat:"ビデオゲーム(2024新)" },
+      { name:"座位：デスクワーク・パソコン作業", mets:1.3, cat:"仕事・不活動" },
+      { name:"立位で静かにする（列に並ぶ）", mets:1.3, cat:"不活動・安静" },
+      { name:"食事をする（座位）", mets:1.5, cat:"セルフケア" },
+      { name:"入浴（座位）", mets:1.5, cat:"セルフケア" },
+      { name:"アイロンがけ", mets:1.8, cat:"家での活動" },
+      { name:"皿洗い（立位）・調理（楽な労力）", mets:2.0, cat:"家での活動" },
+      { name:"身支度（洗顔・歯磨き）・シャワー（立位）", mets:2.0, cat:"セルフケア" },
+      { name:"自動車の運転", mets:2.0, cat:"移動・運搬" },
+      { name:"洗濯（干す・たたむ・立位）", mets:2.3, cat:"家での活動" },
+      { name:"排泄（トイレ）・就寝準備", mets:2.3, cat:"セルフケア" },
+      { name:"ストレッチング（ゆったり）", mets:2.3, cat:"運動・体操" },
+      { name:"家の中の歩行（とてもゆっくり）", mets:2.3, cat:"歩行" },
+      { name:"ヨガ（全般）・ビリヤード", mets:2.5, cat:"運動・体操" },
+      { name:"着替え（立位・座位）", mets:2.8, cat:"セルフケア" },
+      { name:"椅子立ち上がり運動（6〜12回/分）", mets:2.8, cat:"運動・体操" },
+      { name:"普通歩行（平地・4.0km/h・犬の散歩）", mets:3.0, cat:"歩行" },
+      { name:"掃除機掛け・ベッドメイク・介護（入浴/移乗）", mets:3.0, cat:"家での活動" },
+      { name:"ボウリング・太極拳・上肢モーションゲーム", mets:3.0, cat:"運動・ゲーム" },
+      { name:"屋内の掃き掃除・窓掃除・買い物", mets:3.3, cat:"家での活動" },
+      { name:"モップがけ・風呂掃除・階段を降りる", mets:3.5, cat:"家での活動・歩行" },
+      { name:"散歩・自転車（8.9km/h・楽な労力）", mets:3.5, cat:"歩行・自転車" },
+      { name:"車いすを押して歩く・筋トレ（ほどほど）", mets:3.8, cat:"歩行・運動" },
+      { name:"ラジオ体操第1・卓球・全身アクティブゲーム", mets:4.0, cat:"運動・ゲーム" },
+      { name:"通勤自転車（16km/h未満）・電動アシスト強", mets:4.0, cat:"自転車" },
+      { name:"やや速歩（93m/分）・階段を上る（ゆっくり）", mets:4.5, cat:"歩行" },
+      { name:"ペンキ塗り・テニス（ダブルス）・水中歩行", mets:4.5, cat:"作業・スポーツ" },
+      { name:"かなり速歩（107m/分）・野球・ソフトボール", mets:5.0, cat:"歩行・スポーツ" },
+      { name:"家具の移動・運搬・バドミントン（試合外）", mets:5.8, cat:"家での活動・スポーツ" },
+      { name:"ゆっくりジョギング・バスケットボール・雪かき", mets:6.0, cat:"運動・スポーツ" },
+      { name:"階段を上る（全般：6.8〜8.0）", mets:6.8, cat:"歩行" },
+      { name:"ジョギング（全般）・サッカー・水泳（全般）", mets:7.0, cat:"ランニング・スポーツ" },
+      { name:"荷物を上の階へ運ぶ（全般）", mets:8.3, cat:"歩行・運搬" },
+      { name:"階段を上る（速いペース）・VRフィットネス", mets:9.8, cat:"歩行・ゲーム(2024新)" },
+      { name:"なわとび（全般）・ランニング（188m/分）", mets:11.0, cat:"運動・ランニング" }
+    ];
+
+    const DRILL_PROBLEMS = [
+      { q:"【第43回午前23】体重55kgの女性が掃除と片づけを2時間行い、消費エネルギーは550kcalだった。平均何METsか？", a:"550 ÷ (55kg × 2h) ＝ 550 ÷ 110 ＝ 5.0 METs！" },
+      { q:"【暗算ドリル】体重60kgの成人が、4.0METsの活動（ラジオ体操第1など）を30分（0.5時間）行ったときの消費エネルギーは？", a:"4.0 × 60kg × 0.5h ＝ 120 kcal！" },
+      { q:"【暗算ドリル】体重50kgの成人が、3.0METsの普通歩行を30分（0.5時間）行ったときの消費エネルギーは？", a:"3.0 × 50kg × 0.5h ＝ 75 kcal！" },
+      { q:"【逆算ドリル】体重60kgの人が1時間運動して420kcal消費した。この運動は何METsか？", a:"420 ÷ (60kg × 1h) ＝ 7.0 METs（ジョギング相当）！" }
+    ];
+
+    const MATCH_ITEMS = [
+      // 🔬 代謝・RQ・SDA・解糖系（10ペア）
+      { id:"mm01", course:"meta", cat:"代謝・RQ・SDA", left:"基礎代謝量（BM）の計測", right:"早朝・空腹・覚醒・安静・背臥位（体表面積に比例）", hint:"体重ではなく『体表面積』に比例！" },
+      { id:"mm02", course:"meta", cat:"代謝・RQ・SDA", left:"安静時代謝量（1 MET）", right:"安静座位時の代謝量（酸素3.5mL/kg/分・BMより約20%大）", hint:"METsの基準は安静臥位ではなく『安静座位』！" },
+      { id:"mm03", course:"meta", cat:"代謝・RQ・SDA", left:"METs（代謝当量）の式", right:"作業時代謝量 ÷ 安静時代謝量（差ではなく比）", hint:"基礎代謝量で割るのはRMR！" },
+      { id:"mm04", course:"meta", cat:"代謝・RQ・SDA", left:"RMR（エネルギー代謝率）", right:"労作代謝量 ÷ 基礎代謝量", hint:"(作業時−安静時)÷基礎代謝量。" },
+      { id:"mm05", course:"meta", cat:"代謝・RQ・SDA", left:"消費エネルギーの計算式", right:"METs × 体重(kg) × 時間(hour)", hint:"30分は0.5時間で計算する。" },
+      { id:"mm06", course:"meta", cat:"代謝・RQ・SDA", left:"呼吸商（RQ）の数値", right:"糖質 1.0 ／ 蛋白質 0.8 ／ 脂質 0.7", hint:"脂質燃焼が増えるとRQは低下する。" },
+      { id:"mm07", course:"meta", cat:"代謝・RQ・SDA", left:"特異動的作用（SDA）", right:"食後の熱産生：蛋白質(約30%)が脂質(4%)より大", hint:"食事性熱産生とも呼ばれる。" },
+      { id:"mm08", course:"meta", cat:"代謝・RQ・SDA", left:"体温と基礎代謝量", right:"1℃上昇で約13%増（37→40℃で約33%増）", hint:"発熱時は基礎代謝が増大する。" },
+      { id:"mm09", course:"meta", cat:"代謝・RQ・SDA", left:"嫌気的代謝（解糖系）", right:"ピルビン酸・乳酸・ATP2分子を生成（補酵素Vit.B1）", hint:"クエン酸・フマル酸はTCA回路（好気的）。" },
+      { id:"mm10", course:"meta", cat:"代謝・RQ・SDA", left:"20分以上の有酸素運動", right:"糖質より脂質（脂肪酸）の利用割合が増加", hint:"開始時はクレアチンリン酸系→解糖系。" },
+
+      // 🏠 生活活動・セルフケアMETs（10ペア）
+      { id:"ml01", course:"life", cat:"生活活動METs", left:"安静座位・睡眠", right:"1.0 MET（基準）", hint:"白：1.0〜1.5 METs。" },
+      { id:"ml02", course:"life", cat:"生活活動METs", left:"食事（座位）・入浴（座位）", right:"1.5 METs（3METs未満）", hint:"第43回午前69で『食事1〜2METs』が出題。" },
+      { id:"ml03", course:"life", cat:"生活活動METs", left:"皿洗い・シャワー・車運転", right:"2.0 METs（3METs未満）", hint:"青：1.6〜2.9 METsの軽度活動。" },
+      { id:"ml04", course:"life", cat:"生活活動METs", left:"着替え（立位・座位）", right:"2.8 METs（3METs未満）", hint:"セルフケアの中ではやや高めだが3未満。" },
+      { id:"ml05", course:"life", cat:"生活活動METs", left:"普通歩行（4km/h）・掃除機", right:"3.0〜3.5 METs（中強度）", hint:"第54回午後69・第45回午前22で出題。" },
+      { id:"ml06", course:"life", cat:"生活活動METs", left:"モップがけ・風呂掃除・階段下り", right:"3.5 METs（中強度）", hint:"階段を『降りる』は3.5、上りは6.8〜8.0！" },
+      { id:"ml07", course:"life", cat:"生活活動METs", left:"ペンキ塗り・家の修繕", right:"4.5 METs（中強度）", hint:"第55回午後5で3METs制限NGとして出題。" },
+      { id:"ml08", course:"life", cat:"生活活動METs", left:"家具の移動・運搬", right:"5.8 METs（中〜高強度）", hint:"3METs制限では完全に超過。" },
+      { id:"ml09", course:"life", cat:"生活活動METs", left:"階段を上る（全般〜速く）", right:"6.8〜9.3 METs（高強度）", hint:"赤：6.0 METs以上の高強度活動。" },
+      { id:"ml10", course:"life", cat:"生活活動METs", left:"座位ゲーム vs VRフィットネス", right:"座位 1.3 METs ／ VRフィットネス 9.8 METs", hint:"2024年改訂版で新設されたカテゴリ！" },
+
+      // 🏃 運動・スポーツMETs（10ペア）
+      { id:"ms01", course:"sport", cat:"運動・スポーツ", left:"ストレッチング（ゆったり）", right:"2.3 METs（3METs未満）", hint:"軽度のコンディショニング運動。" },
+      { id:"ms02", course:"sport", cat:"運動・スポーツ", left:"ヨガ（全般）・ビリヤード", right:"2.3〜2.5 METs（3METs未満）", hint:"パワーヨガは4.0 METs。" },
+      { id:"ms03", course:"sport", cat:"運動・スポーツ", left:"ボウリング・太極拳", right:"3.0〜3.3 METs（中強度）", hint:"3METs以上の入り口。" },
+      { id:"ms04", course:"sport", cat:"運動・スポーツ", left:"ラジオ体操第1・卓球", right:"4.0 METs（中強度）", hint:"ラジオ体操第2は4.5 METs。" },
+      { id:"ms05", course:"sport", cat:"運動・スポーツ", left:"やや速歩(93m/分)・テニスダブルス", right:"4.3〜4.5 METs（中強度）", hint:"シングルスは8.0 METs。" },
+      { id:"ms06", course:"sport", cat:"運動・スポーツ", left:"かなり速歩(107m/分)・野球", right:"5.0 METs（中強度）", hint:"第55回午後5で5METsとして出題。" },
+      { id:"ms07", course:"sport", cat:"運動・スポーツ", left:"ゆっくりジョギング・バスケ", right:"6.0 METs（高強度）", hint:"6.0 METs以上は赤色（高強度）。" },
+      { id:"ms08", course:"sport", cat:"運動・スポーツ", left:"ジョギング（全般）・サッカー", right:"7.0〜7.5 METs（高強度）", hint:"心筋梗塞後7METs制限の境界付近。" },
+      { id:"ms09", course:"sport", cat:"運動・スポーツ", left:"テニスシングルス・水泳クロール", right:"8.0 METs（高強度）", hint:"競技レベルではさらに上昇。" },
+      { id:"ms10", course:"sport", cat:"運動・スポーツ", left:"なわとび（全般）", right:"8.0〜11.0 METs（超高強度）", hint:"第42回午前66で7METs指導NGとして出題！" }
+    ];
+
+    const SORT_A = [
+      { id:"sa01", cat:"セルフケア", text:"食事をする（座位）", ans:"left", hint:"1.5 METs（3METs未満・許可目安）。" },
+      { id:"sa02", cat:"セルフケア", text:"入浴（座位）", ans:"left", hint:"1.5 METs（3METs未満・許可目安）。" },
+      { id:"sa03", cat:"家での活動", text:"皿洗い（立位）", ans:"left", hint:"2.0 METs（3METs未満）。" },
+      { id:"sa04", cat:"セルフケア", text:"シャワーを浴びる（立位）", ans:"left", hint:"2.0 METs（3METs未満）。" },
+      { id:"sa05", cat:"家での活動", text:"洗濯物を干す・たたむ", ans:"left", hint:"2.0〜2.3 METs（3METs未満）。" },
+      { id:"sa06", cat:"運動",       text:"ストレッチング（ゆったり）", ans:"left", hint:"2.3 METs（3METs未満）。" },
+      { id:"sa07", cat:"セルフケア", text:"着替え（立位・座位）", ans:"left", hint:"2.8 METs（3METs未満）。" },
+      { id:"sa08", cat:"移動",       text:"自動車の運転", ans:"left", hint:"2.0 METs（3METs未満）。" },
+      { id:"sa09", cat:"歩行",       text:"普通歩行（平地・4km/h）", ans:"right", hint:"3.0〜3.5 METs（3METs以上）。" },
+      { id:"sa10", cat:"家での活動", text:"掃除機掛け", ans:"right", hint:"3.0〜3.3 METs（3METs以上）。" },
+      { id:"sa11", cat:"家での活動", text:"モップがけ・風呂掃除", ans:"right", hint:"3.5 METs（3METs以上）。" },
+      { id:"sa12", cat:"歩行",       text:"階段を降りる", ans:"right", hint:"3.5 METs（3METs以上）。" },
+      { id:"sa13", cat:"運動",       text:"ラジオ体操第1", ans:"right", hint:"4.0 METs（3METs以上）。" },
+      { id:"sa14", cat:"家での活動", text:"家具の移動・運搬", ans:"right", hint:"5.8 METs（3METs以上・心不全3METs制限NG）。" },
+      { id:"sa15", cat:"歩行",       text:"階段を上る（全般）", ans:"right", hint:"6.8〜8.0 METs（3METs以上・高強度）。" },
+      { id:"sa16", cat:"運動",       text:"なわとび", ans:"right", hint:"8.0〜11.0 METs（3METs以上・7METs制限もNG）。" }
+    ];
+
+    const SORT_B = [
+      { id:"sb01", cat:"METs",     text:"代謝当量(METs)は安静臥位時の代謝量を基準とする。", ans:"right", hint:"❌ 安静臥位ではなく『安静座位』時が基準！" },
+      { id:"sb02", cat:"METs",     text:"METsは作業時代謝量と安静時代謝量との『差』で表す。", ans:"right", hint:"❌ 差ではなく『比（作業÷安静）』で表す！" },
+      { id:"sb03", cat:"METs",     text:"1 METは酸素3.5mL/kg/分の摂取量に等しい。", ans:"left", hint:"⭕ 正しい！安静座位時の酸素摂取量。" },
+      { id:"sb04", cat:"RMR",      text:"エネルギー代謝率(RMR)は基礎代謝量を基準とした運動強度である。", ans:"left", hint:"⭕ 正しい！RMR＝労作代謝量÷基礎代謝量。" },
+      { id:"sb05", cat:"基礎代謝", text:"基礎代謝量は同性・同年齢ならば『体重』に比例する。", ans:"right", hint:"❌ 体重ではなく『体表面積』に比例する！" },
+      { id:"sb06", cat:"基礎代謝", text:"安静時代謝量は基礎代謝量より小さい。", ans:"right", hint:"❌ 安静時代謝量の方が約20%大きい！" },
+      { id:"sb07", cat:"基礎代謝", text:"基礎代謝量は早朝・空腹・覚醒・安静・背臥位で計測する。", ans:"left", hint:"⭕ 正しい！安静立位や座位ではない。" },
+      { id:"sb08", cat:"基礎代謝", text:"基礎代謝量は体温の上昇によって増加する（+1℃で約13%増）。", ans:"left", hint:"⭕ 正しい！37→40℃では約33%増加。" },
+      { id:"sb09", cat:"基礎代謝", text:"基礎代謝は1〜2歳で最も高く、加齢とともに低下する。", ans:"left", hint:"⭕ 正しい！男性＞女性、睡眠中は減少。" },
+      { id:"sb10", cat:"基礎代謝", text:"副腎髄質ホルモン（アドレナリン）や甲状腺ホルモンは基礎代謝を上昇させる。", ans:"left", hint:"⭕ 正しい！不安・怒りでも亢進する。" },
+      { id:"sb11", cat:"SDA",      text:"食後の消費エネルギー増加（SDA）は、蛋白質より脂質摂取で大きい。", ans:"right", hint:"❌ 蛋白質（約30%）が最も大きく、脂質は約4%！" },
+      { id:"sb12", cat:"RQ",       text:"呼吸商(RQ)は脂肪の燃焼が多くなると低下する（0.7に近づく）。", ans:"left", hint:"⭕ 正しい！糖質1.0、蛋白質0.8、脂質0.7。" },
+      { id:"sb13", cat:"解糖系",   text:"嫌気的代謝（解糖系）の過程でピルビン酸が生成される。", ans:"left", hint:"⭕ 正しい！さらに嫌気的条件下で乳酸になる。" },
+      { id:"sb14", cat:"糖質代謝", text:"糖質代謝の補酵素として関与するのはビタミンCである。", ans:"right", hint:"❌ ビタミンCではなく『ビタミンB1』！" },
+      { id:"sb15", cat:"有酸素",   text:"20分以上の有酸素運動では、糖質より脂質の利用割合が増加する。", ans:"left", hint:"⭕ 正しい！第56回午後69で出題。" },
+      { id:"sb16", cat:"計算",     text:"体重55kgの人が5METsの活動を2時間行うと550kcal消費する。", ans:"left", hint:"⭕ 正しい！5 × 55 × 2 ＝ 550 kcal。" },
+      { id:"sb17", cat:"臨床指導", text:"通常歩行（4km/h）の運動強度は3〜4METsである。", ans:"left", hint:"⭕ 正しい！第54回午後69で出題。" },
+      { id:"sb18", cat:"臨床指導", text:"心筋梗塞後の7METs生活指導で、なわとびは適切である。", ans:"right", hint:"❌ なわとびは8〜11METs以上のため不適切！" }
+    ];
+
+    const GROUP_TOPICS = [
+      { q: "体重60kgの人が4METsの活動（ラジオ体操第1など）を30分したときの消費kcalを暗算し、同じくらいのMETsの日常生活活動を2つ挙げよう！", a: "4.0 × 60kg × 0.5h ＝ <strong>120 kcal</strong>。同じ4.0METs前後の活動には、通勤自転車（16km/h未満）、階段をゆっくり上る（4.5）、卓球（4.0）、全身アクティブビデオゲーム（4.0）などがあります。" },
+      { q: "「基礎代謝量（BM）」「安静時代謝量（1MET）」「RMR」の3つの違いを、それぞれ『姿勢』と『基準』に注目して30秒で説明しよう！", a: "<strong>BM</strong>は早朝・空腹・<strong>背臥位</strong>で計測し<strong>RMRの基準</strong>になります。<strong>安静時代謝量</strong>は<strong>安静座位</strong>（BMより約20%大・酸素3.5mL/kg/分）で、<strong>METsの基準</strong>になります。" },
+      { q: "慢性心不全で「3METsまで」の運動制限がある患者さんに、①食事・着替え ②屋内の掃除 ③家具の運搬・階段上り をそれぞれどう指導するか説明しよう！", a: "①<strong>食事(1.5)・着替え(2.8)</strong>は3METs未満で許可目安。②<strong>屋内の掃除(3.0〜3.3)</strong>は上限ギリギリのため休憩を挟みながら実施。③<strong>家具の運搬(5.8)・階段上り(6.8〜)</strong>は大幅超過のため回避・代償手段を検討します。" }
+    ];
+
+    /* =========================================================================
+       2. 国家試験 過去問データ（全24問完全収録）
+       ========================================================================= */
+    const K_RAW = [
+      [1,"bm","第54回 午前 69","代謝で誤っているのはどれか。",["呼吸商<RQ>は摂取する栄養素によって異なる。","特異動的作用<SDA>とは食物摂取後の体温上昇である。","基礎代謝量<BM>は同性、同年齢ならば体表面積に比例する。","エネルギー代謝率<RMR>は基礎代謝量を基準とした運動強度である。","代謝当量<MET>は安静臥位時の代謝量を基準とした運動強度である。"],[5],"METは安静座位時の代謝量（1分間、体重1kgあたりの酸素摂取量3.5mL）を基準とする。"],
+      [2,"bm","第59回 午前 69","エネルギー代謝で正しいのはどれか。",["基礎代謝量は安静時代謝量より大きい。","安静時代謝量は体重減少により低下する。","呼吸商は糖質の燃焼が多くなると低下する。","代謝当量<METs>は基礎代謝量を基準にしている。","エネルギー代謝率<RMR>は安静時代謝量を基準にしている。"],[2],"安静時代謝量は安静座位時のもので基礎代謝量より約20%大きく、体重減少で低下する。"],
+      [3,"bm","第42回 午後 34","誤っているのはどれか。",["基礎代謝量は安静臥床で計測する","基礎代謝量は体温の上昇によって増加する","基礎代謝量は同性、同年齢ならば体表面積に比例する","代謝等量（METs）は、作業時代謝量÷基礎代謝量で表す","食後の消費エネルギー増加は、脂質摂取に比べ蛋白質摂取で大きい"],[4],"METsは作業時代謝量÷安静時代謝量で表す。"],
+      [4,"mets","第43回 午後 48","運動処方で誤っているのはどれか。",["等張性運動は等尺性運動よりも収縮期血圧の上昇が少ない","代謝当量(METs)は安静臥位での酸素摂取量を基準にしている","Hugh-Jones分類のⅡ度では階段を上ると息切れが起こる","最大運動負荷試験では運動終点(エンドポイント)まで負荷を加える","嫌気性代謝閾値(AT)は最大酸素摂取量の約60%である"],[2],"METsは安静座位時の酸素摂取量を基準（1MET）としている。"],
+      [5,"mets","第43回 午前 23","45歳の女性。身長155cm、体重55kg、体脂肪率25%。この女性が自室の掃除と片づけを2時間で行ったときの消費エネルギーは550kcalであった。計算上の平均運動強度（METs）で正しいのはどれか。",["3.5","4","4.5","5","5.5"],[4],"METs＝消費エネルギー÷(体重kg×時間h)＝550÷(55×2)＝550÷110＝5METs。"],
+      [6,"mets","第43回 午前 69","動作と運動強度の組合せで正しいのはどれか。2つ選べ。",["食事―1～2METs","ふとんを敷く―2～3METs","モップでの床ふき―3～4METs","窓ふき―4～5METs","階段昇降―5～6METs"],[1,5],"食事は1.5METs、階段昇降は5〜6METs。ふとんを敷くは4METs、モップでの床拭きは2〜3METs、窓ふきは3〜4METs（出題当時の基準）。"],
+      [7,"bm","第50回 午後 68","基礎代謝について誤っているのはどれか。",["安静臥床で計測する","体温の上昇によって増加する","同性、同年齢ならば体表面積に比例する","代謝当量(METs)は、作業時代謝量÷基礎代謝量で表す","食後の消費エネルギー増加は、脂質摂取に比べ蛋白質摂取で大きい"],[4],"METsは作業時代謝量÷安静座位時代謝量で表す。体温1℃上昇で代謝は約13%増加、食事性熱産生は蛋白質約30%・糖質6%・脂質4%。"],
+      [8,"bm","第61回 午前 68","基礎代謝で正しいのはどれか。",["安静立位で計測する。","体温の上昇によって減少する。","同性、同年齢ならば体表面積に反比例する。","代謝当量<METs>は、作業時代謝量と安静時代謝量との差で表す。","食後の消費エネルギー増加は、脂質摂取に比べ蛋白質摂取で大きい。"],[5],"食事性熱産生（SDA）は蛋白質が最も大きい。METsは差ではなく比（作業÷安静）で表す。"],
+      [9,"mets","第55回 午後 5","69歳の男性。慢性心不全。心肺運動負荷試験の結果を受け、主治医から3METsまでの運動制限の指示があった。選択する活動で適切なのはどれか。",["屋内の掃除","家具の運搬","ペンキ塗り","階段を上がる","歩行(107m/分)"],[1],"屋内の清掃約3METs、ペンキ塗り4.5METs、歩行(107m/分)5METs、家具の運搬5.8METs、階段を上がる約6.8〜8METs。"],
+      [10,"mets","第45回 午前 22","運動の強度（厚生労働省「健康づくりのための運動指針2006」による）と身体活動との組み合わせで正しいのはどれか。",["1MET―散歩","1.5METs―階段の昇降","3.5METs―掃除機での掃除","4METs―アイロンがけ","5METs―ベッドメイク"],[3],"掃除機での掃除3.3〜3.5METs。散歩3.0METs、階段昇降6.0METs、アイロンがけ1.8〜2.3METs、ベッドメイク2.5〜3.0METs。"],
+      [11,"mets","第52回 午後 69","代謝について正しいのはどれか。",["エネルギー代謝率〈RMR〉は基礎代謝量を基準とした運動強度である","基礎代謝量〈BM〉は同性で同年齢ならば体重に比例する","呼吸商〈RQ〉は摂取する栄養素によらず一定である","代謝当量〈MET〉は安静臥位時の代謝量を基準とした運動強度である","特異動的作用〈SDA〉とは食物摂取後の消費エネルギーの減少である"],[1],"RMRは基礎代謝量が基準。BMは体表面積に比例、RQは栄養素で異なり、METは安静座位基準、SDAは消費エネルギー増加。"],
+      [12,"mets","第54回 午後 69","通常歩行(4km/h)の代謝当量(METs)はどれか。",["1～2 METs","3～4 METs","5～6 METs","7～8 METs","9～10 METs"],[2],"67m/分＝4.02km/hの通常歩行は3〜4METs。"],
+      [13,"mets","第42回 午前 66","心筋梗塞後の患者に対する7METsでの生活指導で誤っているのはどれか。",["シャワー浴","車の運転","階段昇降","なわとび","床拭き"],[4],"なわとびは8〜11METs以上の高強度活動のため、7METs制限では不適切。"],
+      [14,"bm","第45回 午後 69","代謝で誤っているのはどれか。",["呼吸商(RQ)は摂取する栄養素によって異なる","特異動的作用(SDA)とは食物摂取後の体温上昇である","基礎代謝量(BM)は同性、同年齢ならば体表面積に比例する","エネルギー代謝率(RMR)は基礎代謝量を基準とした運動強度である","代謝当量(MET)は安静臥位時の代謝量を基準とした運動強度である"],[5],"METは安静座位時の代謝量を基準とする。"],
+      [15,"glyco","第49回 午後 66","糖質代謝について正しいのはどれか。",["ビタミンCが補酵素として関与する","酸化的リン酸化によって乳酸を生じる","中枢神経は脂肪酸をエネルギー源とする","グルカゴンは糖新生系の生合成を促進する","甲状腺ホルモンは糖質代謝には関係しない"],[4],"グルカゴンは糖新生とグリコーゲン分解を促進。補酵素はビタミンB1、乳酸は解糖系、中枢神経はグルコース、甲状腺ホルモンも糖質代謝に関与。"],
+      [16,"bm","第57回 午前 69","エネルギー代謝で誤っているのはどれか。",["安静時代謝量は基礎代謝量より小さい。","基礎代謝量はホルモンの影響を受ける。","安静時代謝量は体重減少により低下する。","呼吸商は脂肪の燃焼が多くなると低下する。","代謝当量1単位は酸素3.5mL/kg/分の摂取量を基準としている。"],[1],"安静時代謝量は姿勢保持の筋緊張やSDAを含むため、基礎代謝量より約20%大きい。"],
+      [17,"glyco","第55回 午後 69","嫌気的代謝の過程で生成される物質はどれか。",["アミノ酸","クエン酸","フマル酸","ピルビン酸","イソクエン酸"],[4],"グルコースは細胞質で解糖系によりピルビン酸2分子になり、嫌気的条件下で乳酸へ還元される。クエン酸・フマル酸・イソクエン酸はTCA回路（好気的）。"],
+      [18,"glyco","第50回 午後 70","嫌気的代謝の過程で生成される物質はどれか。",["クエン酸","コハク酸","リンゴ酸","ピルビン酸","イソクエン酸"],[4],"嫌気的代謝（解糖系）はグルコースから2ATPを合成し、ピルビン酸を生成する。他はすべてTCA回路の中間代謝産物。"],
+      [19,"mets","第56回 午前 69","エネルギー代謝率の計算式で正しいのはどれか。",["内的仕事量÷全仕事量","労作代謝量÷基礎代謝量","基礎代謝量÷基準体表面積","労作代謝量÷安静時代謝量","基礎代謝実測値÷基礎代謝基準値"],[2],"RMR＝労作代謝量÷基礎代謝量＝(作業時消費エネルギー−安静時消費エネルギー)÷基礎代謝量。"],
+      [20,"bm","第48回 午前 68","基礎代謝率について正しいのはどれか。",["発熱時には増大する","食物摂取後減少する","男性よりも女性で高い","加齢とともに増大する","不安感があると減少する"],[1],"体温が37℃から40℃になると基礎代謝率は約33%増加。男性＞女性、加齢で低下、食後・不安（アドレナリン）で増加。"],
+      [21,"bm","第49回 午後 68","基礎代謝について正しいのはどれか。",["男性は女性より低い","過食によって低下する","老化に伴い上昇する","寒冷の環境に慣れた人は低下する","副腎髄質ホルモンによって上昇する"],[5],"アドレナリン・ノルアドレナリンや甲状腺ホルモンは産熱・基礎代謝を上昇させる。寒冷馴化や過食でも上昇。"],
+      [22,"glyco","第56回 午後 69","身体活動のエネルギー代謝で誤っているのはどれか。",["20分以上の有酸素運動では脂質より糖質が利用される。","筋収縮エネルギーとしてATPが利用される。","無酸素性閾値は心肺負荷試験で算出できる。","最大酸素摂取量は運動持久力を反映する。","グリコーゲンの解糖により乳酸を生じる。"],[1],"長時間の有酸素運動（20分以上）では、糖質よりも脂肪酸（脂質）の利用割合が増加する。"],
+      [23,"bm","第44回 午後 34","基礎代謝について正しいのはどれか。2つ選べ。",["睡眠中は減少する","1～3歳で最も低くなる","怒りや恐怖によって減少する","体温の変化に影響されない","同性・同年齢では体表面積に比例する"],[1,5],"基礎代謝は1〜2歳で最も高く、睡眠中は減少、怒り・恐怖や体温上昇（+1℃で約13%増）で亢進し、体表面積に比例する。"],
+      [24,"mets","第51回 午後 73","エネルギー代謝率の計算式で正しいのはどれか。",["内的仕事量÷全仕事量","基礎代謝量÷基準体表面積","労作代謝量÷基礎代謝量","作業時代謝量÷安静時代謝量","作業時エネルギー消費量÷安静時エネルギー消費量"],[3],"RMR＝労作代謝量÷基礎代謝量。選択肢4・5はMETsの計算式。"]
+    ];
+
+    const KOKUSHI_DATA = K_RAW.map(r => ({
+      id: "Q" + r[0], num: r[0], cat: r[1], meta: r[2], question: r[3],
+      choices: r[4], answers: r[5], point: r[6]
+    }));
+
+    /* =========================================================================
+       3. ストレージ・効果音・ユーティリティ
+       ========================================================================= */
+    const STORAGE_KEY = "ot_metabolism_mets_v1";
+    const KOKUSHI_KEY = "ot_kokushi_metabolism_mets";
+    const RANK_WEIGHT = { S: 3, A: 2, B: 1 };
+
+    let soundOn = true;
+    let audioCtx = null;
+
+    function playSound(type) {
+      if (!soundOn) return;
+      try {
+        if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        if (audioCtx.state === "suspended") audioCtx.resume();
+        const now = audioCtx.currentTime;
+        const tone = (freq, dur, wave, vol, delay = 0) => {
+          const osc = audioCtx.createOscillator(), gain = audioCtx.createGain();
+          osc.type = wave; osc.frequency.setValueAtTime(freq, now + delay);
+          gain.gain.setValueAtTime(vol, now + delay);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + delay + dur);
+          osc.connect(gain); gain.connect(audioCtx.destination);
+          osc.start(now + delay); osc.stop(now + delay + dur);
+        };
+        if (type === "tap") tone(540, 0.05, "sine", 0.06);
+        else if (type === "ok") { tone(660, 0.09, "sine", 0.12, 0); tone(990, 0.14, "sine", 0.12, 0.06); }
+        else if (type === "ng") { tone(210, 0.15, "sawtooth", 0.1, 0); tone(160, 0.2, "sawtooth", 0.1, 0.09); }
+        else if (type === "clear") { tone(523, 0.11, "sine", 0.12, 0); tone(659, 0.11, "sine", 0.12, 0.09); tone(784, 0.11, "sine", 0.12, 0.18); tone(1046, 0.34, "sine", 0.14, 0.27); }
+      } catch (e) {}
+    }
+
+    function loadStorage() {
+      try {
+        const raw = JSON.parse(localStorage.getItem(STORAGE_KEY) || "{}");
+        return {
+          records: (raw.records && typeof raw.records === "object") ? raw.records : {},
+          weakMatchIds: Array.isArray(raw.weakMatchIds) ? raw.weakMatchIds : [],
+          weakSortAIds: Array.isArray(raw.weakSortAIds) ? raw.weakSortAIds : [],
+          weakSortBIds: Array.isArray(raw.weakSortBIds) ? raw.weakSortBIds : []
+        };
+      } catch (e) { return { records:{}, weakMatchIds:[], weakSortAIds:[], weakSortBIds:[] }; }
+    }
+
+    function saveStorage(d) {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify({
+          records: d.records,
+          weakMatchIds: [...new Set(d.weakMatchIds)],
+          weakSortAIds: [...new Set(d.weakSortAIds)],
+          weakSortBIds: [...new Set(d.weakSortBIds)]
+        }));
+      } catch (e) {}
+    }
+
+    function saveRecord(key, sec, rank) {
+      const st = loadStorage(), prev = st.records[key];
+      let isNew = false;
+      if (!prev) { st.records[key] = { bestTime: sec, bestRank: rank }; isNew = true; }
+      else {
+        if (sec < prev.bestTime) { prev.bestTime = sec; isNew = true; }
+        if ((RANK_WEIGHT[rank] || 0) > (RANK_WEIGHT[prev.bestRank] || 0)) prev.bestRank = rank;
+      }
+      saveStorage(st);
+      return isNew;
+    }
+
+    function addWeak(field, id) { const st = loadStorage(); if (!st[field].includes(id)) { st[field].push(id); saveStorage(st); } }
+    function removeWeak(field, id) { const st = loadStorage(); st[field] = st[field].filter(x => x !== id); saveStorage(st); }
+    function shuffle(arr) { const a = [...arr]; for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
+    function calcRank(m) { return m === 0 ? "S" : (m <= 2 ? "A" : "B"); }
+    function escapeHtml(s) { return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;").replace(/'/g,"&#39;"); }
+
+    function getMetsColorClass(m) {
+      if (m <= 1.5) return "mets-white";
+      if (m < 3.0)  return "mets-blue";
+      if (m < 6.0)  return "mets-yellow";
+      return "mets-red";
+    }
+
+    /* =========================================================================
+       4. 状態管理
+       ========================================================================= */
+    const MATCH_COURSES = [
+      { id:"meta",  label:"🔬 代謝・RQ・SDA・解糖系（10ペア）", sub:"BM・1MET・RMR・RQ・SDA・ピルビン酸・有酸素" },
+      { id:"life",  label:"🏠 生活活動・セルフケアMETs（10ペア）", sub:"食事・入浴・着替え・掃除・階段・ビデオゲーム" },
+      { id:"sport", label:"🏃 運動・スポーツMETs（10ペア）", sub:"ストレッチ・歩行・ラジオ体操・ジョギング・なわとび" },
+      { id:"mix",   label:"🔀 ミックス10問", sub:"全30ペアから毎回ランダムに出題" }
+    ];
+
+    const SORT_COURSES = [
+      { id:"A", label:"🚦 3METs未満 vs 3METs以上（16問）", sub:"心不全3METs制限の臨床指導イメージを高速仕分け" },
+      { id:"B", label:"🎯 国試ひっかけ 〇✕仕分け（18問）", sub:"安静座位・体表面積・蛋白質SDA・ピルビン酸など" }
+    ];
+
+    let activeTab = "visual";
+    let visualSub = "index"; // index | calc | map
+    let selectedRq = "10";
+    let drillIdx = 0;
+    let mapLimit = "all"; // all | 3 | 7
+    let summaryColorFilter = "all"; // all | white | blue | yellow | red
+
+    let selectedMatchCourse = "meta";
+    let selectedSortCourse = "A";
+    let lastSession = null;
+
+    let timerInterval = null, startTime = 0, elapsedSec = 0;
+    let matchState = { courseId:"meta", isWeakMode:false, playedList:[], batches:[], batchIndex:0, currentBatch:[], selectedLeft:null, selectedRight:null, matchedInBatch:0, clearedTotal:0, missCount:0, combo:0, maxCombo:0, missedSet:new Set(), hintTimer:null };
+    let sortState = { courseId:"A", isWeakMode:false, weakField:"weakSortAIds", questions:[], index:0, missCount:0, missedList:[], isLocked:false, hintTimer:null };
+
+    function showScreen(id) { document.querySelectorAll(".screen").forEach(s => s.classList.remove("active")); document.getElementById(id).classList.add("active"); window.scrollTo({ top:0, behavior:"instant" }); }
+    function stopTimer() { if (timerInterval) { clearInterval(timerInterval); timerInterval = null; } }
+    function startTimer(elId) {
+      stopTimer(); startTime = performance.now(); elapsedSec = 0;
+      document.getElementById(elId).textContent = "0.0";
+      timerInterval = setInterval(() => { elapsedSec = (performance.now() - startTime) / 1000; document.getElementById(elId).textContent = elapsedSec.toFixed(1); }, 100);
+    }
+
+    /* =========================================================================
+       5. タブ①：図解＆シミュレーター＆強度別マップ描画
+       ========================================================================= */
+    function renderIndexView() {
+      document.querySelectorAll(".rq-btn").forEach(b => b.classList.toggle("active", b.dataset.rq === selectedRq));
+      document.getElementById("rqDetailBox").innerHTML = RQ_INFO[selectedRq];
+    }
+
+    function initCalcSelect() {
+      const sel = document.getElementById("simActivitySelect");
+      if (sel.options.length > 0) return;
+      METS_ACTIVITIES.forEach((act, idx) => {
+        const opt = document.createElement("option");
+        opt.value = String(idx);
+        opt.textContent = `${act.name}（${act.mets.toFixed(1)} METs）`;
+        if (act.mets === 3.0 && act.name.includes("普通歩行")) opt.selected = true;
+        sel.appendChild(opt);
+      });
+    }
+
+    function renderCalcView() {
+      initCalcSelect();
+      const idx = Number(document.getElementById("simActivitySelect").value) || 0;
+      const act = METS_ACTIVITIES[idx] || METS_ACTIVITIES[0];
+      const w = Number(document.getElementById("simWeightRange").value) || 55;
+      const m = Number(document.getElementById("simMinRange").value) || 30;
+      const h = m / 60;
+      const kcal = act.mets * w * h;
+      const onigiri = kcal / 180;
+
+      const mb = document.getElementById("simMetsBadge");
+      mb.textContent = `${act.mets.toFixed(1)} METs`;
+      mb.className = `mets-pill ${getMetsColorClass(act.mets)}`;
+
+      document.getElementById("simWeightVal").textContent = `${w} kg`;
+      document.getElementById("simMinVal").textContent = `${m} 分（${h.toFixed(2)}時間）`;
+      document.getElementById("simKcalBig").textContent = `${kcal.toFixed(1)} kcal`;
+      document.getElementById("simFormulaTxt").textContent = `${act.mets.toFixed(1)} METs × ${w} kg × ${h.toFixed(2)} h`;
+      document.getElementById("simOnigiriBadge").textContent = `🍙 おにぎり 約${onigiri.toFixed(1)}個分`;
+
+      const lh = document.getElementById("simLimitHint");
+      if (act.mets <= 3.0) { lh.textContent = "❤️ 3METs制限 OK"; lh.className = "mets-pill mets-blue"; }
+      else if (act.mets <= 7.0) { lh.textContent = "🫀 7METs制限 OK（3超）"; lh.className = "mets-pill mets-yellow"; }
+      else { lh.textContent = "⛔ 高強度（7METs超）"; lh.className = "mets-pill mets-red"; }
+
+      const dr = DRILL_PROBLEMS[drillIdx];
+      document.getElementById("drillQuestion").textContent = dr.q;
+      document.getElementById("drillAnswer").textContent = dr.a;
+    }
+
+    function renderMapView() {
+      document.getElementById("limAllBtn").classList.toggle("active", mapLimit === "all");
+      document.getElementById("lim3Btn").classList.toggle("active", mapLimit === "3");
+      document.getElementById("lim7Btn").classList.toggle("active", mapLimit === "7");
+
+      const listEl = document.getElementById("metsMapList");
+      listEl.innerHTML = METS_ACTIVITIES.map(act => {
+        let extraCls = "", judgeHtml = "";
+        if (mapLimit === "3") {
+          const ok = act.mets <= 3.0;
+          extraCls = ok ? " ok-bg" : " ng-bg";
+          judgeHtml = ok ? `<span class="judge-badge ok">✅ 許可目安</span>` : `<span class="judge-badge ng">⛔ 制限超過</span>`;
+        } else if (mapLimit === "7") {
+          const ok = act.mets <= 7.0;
+          extraCls = ok ? " ok-bg" : " ng-bg";
+          judgeHtml = ok ? `<span class="judge-badge ok">✅ 許可目安</span>` : `<span class="judge-badge ng">⛔ 制限超過</span>`;
+        }
+        return `<div class="map-item${extraCls}">
+          <div class="map-left">
+            <span class="map-name">${escapeHtml(act.name)}</span>
+            <span class="map-cat">${escapeHtml(act.cat)}</span>
+          </div>
+          <div class="map-right">
+            ${judgeHtml}
+            <span class="mets-pill ${getMetsColorClass(act.mets)}">${act.mets.toFixed(1)}</span>
+          </div>
+        </div>`;
+      }).join("");
+    }
+
+    /* =========================================================================
+       6. タブ②：⚡ マッチング ＆ タブ③：🎯 高速仕分け
+       ========================================================================= */
+    function startMatchGame(isWeak = false) {
+      playSound("tap"); lastSession = { tab:"match", courseId:selectedMatchCourse, isWeak };
+      let pool = [];
+      if (isWeak) { const st = loadStorage(); pool = MATCH_ITEMS.filter(x => st.weakMatchIds.includes(x.id)); if (!pool.length) { renderStartScreen(); return; } }
+      else if (selectedMatchCourse === "mix") pool = shuffle(MATCH_ITEMS).slice(0, 10);
+      else pool = MATCH_ITEMS.filter(x => x.course === selectedMatchCourse);
+
+      const shuffled = shuffle(pool), batches = [];
+      for (let i = 0; i < shuffled.length; i += 5) batches.push(shuffled.slice(i, i + 5));
+      if (matchState.hintTimer) clearTimeout(matchState.hintTimer);
+      matchState = { courseId:selectedMatchCourse, isWeakMode:isWeak, playedList:pool, batches, batchIndex:0, currentBatch:[], selectedLeft:null, selectedRight:null, matchedInBatch:0, clearedTotal:0, missCount:0, combo:0, maxCombo:0, missedSet:new Set(), hintTimer:null };
+      document.getElementById("matchCombo").textContent = "0";
+      document.getElementById("matchProgressBar").style.width = "0%";
+      document.getElementById("matchHintToast").classList.remove("show");
+      showScreen("matchPlayScreen"); startTimer("matchTimer"); loadMatchBatch(0);
+    }
+
+    function loadMatchBatch(idx) {
+      matchState.batchIndex = idx; matchState.currentBatch = matchState.batches[idx];
+      matchState.matchedInBatch = 0; matchState.selectedLeft = null; matchState.selectedRight = null;
+      document.getElementById("matchRemaining").textContent = String(matchState.playedList.length - matchState.clearedTotal);
+      const lCol = document.getElementById("matchLeftCol"), rCol = document.getElementById("matchRightCol");
+      lCol.innerHTML = ""; rCol.innerHTML = "";
+      shuffle(matchState.currentBatch).forEach(it => { const c = document.createElement("div"); c.className = "match-card"; c.textContent = it.left; c.onclick = () => selectMatchCard("left", c, it); lCol.appendChild(c); });
+      shuffle(matchState.currentBatch).forEach(it => { const c = document.createElement("div"); c.className = "match-card answer-card"; c.textContent = it.right; c.onclick = () => selectMatchCard("right", c, it); rCol.appendChild(c); });
+    }
+
+    function selectMatchCard(side, el, item) {
+      if (el.classList.contains("correct")) return;
+      playSound("tap");
+      if (side === "left") { if (matchState.selectedLeft) matchState.selectedLeft.el.classList.remove("selected"); matchState.selectedLeft = { el, item }; el.classList.add("selected"); }
+      else { if (matchState.selectedRight) matchState.selectedRight.el.classList.remove("selected"); matchState.selectedRight = { el, item }; el.classList.add("selected"); }
+      if (matchState.selectedLeft && matchState.selectedRight) {
+        const l = matchState.selectedLeft, r = matchState.selectedRight;
+        matchState.selectedLeft = null; matchState.selectedRight = null;
+        if (l.item.id === r.item.id) {
+          playSound("ok"); l.el.classList.remove("selected"); r.el.classList.remove("selected"); l.el.classList.add("correct"); r.el.classList.add("correct");
+          matchState.combo++; if (matchState.combo > matchState.maxCombo) matchState.maxCombo = matchState.combo;
+          document.getElementById("matchCombo").textContent = String(matchState.combo);
+          if (matchState.isWeakMode && !matchState.missedSet.has(l.item.id)) removeWeak("weakMatchIds", l.item.id);
+          matchState.matchedInBatch++; matchState.clearedTotal++;
+          document.getElementById("matchRemaining").textContent = String(matchState.playedList.length - matchState.clearedTotal);
+          document.getElementById("matchProgressBar").style.width = `${Math.round((matchState.clearedTotal / matchState.playedList.length) * 100)}%`;
+          if (matchState.matchedInBatch === matchState.currentBatch.length) {
+            setTimeout(() => { if (matchState.batchIndex + 1 < matchState.batches.length) loadMatchBatch(matchState.batchIndex + 1); else finishMatchGame(); }, 280);
+          }
+        } else {
+          playSound("ng"); matchState.missCount++; matchState.combo = 0; document.getElementById("matchCombo").textContent = "0";
+          matchState.missedSet.add(l.item.id); addWeak("weakMatchIds", l.item.id);
+          l.el.classList.remove("selected"); r.el.classList.remove("selected"); l.el.classList.add("wrong"); r.el.classList.add("wrong");
+          setTimeout(() => { l.el.classList.remove("wrong"); r.el.classList.remove("wrong"); }, 360);
+          showToast("matchHintToast", `💡 ${l.item.left}：${l.item.hint}`, matchState, false);
+        }
+      }
+    }
+
+    function finishMatchGame() {
+      stopTimer(); elapsedSec = (performance.now() - startTime) / 1000; playSound("clear");
+      const rank = calcRank(matchState.missCount), isNew = !matchState.isWeakMode ? saveRecord(`match_${matchState.courseId}`, elapsedSec, rank) : false;
+      const missed = matchState.playedList.filter(it => matchState.missedSet.has(it.id));
+      renderCommonResult({
+        rank, timeSec:elapsedSec, misses:matchState.missCount, isNewRecord:isNew, thirdLabel:"最大連続", thirdValue:`${matchState.maxCombo}回`,
+        reviewTitle: missed.length ? "今回ミスした項目（弱点登録済み）" : "今回の結果",
+        reviewHtml: missed.length ? missed.map(it => `<div class="review-item"><div class="review-name">${escapeHtml(it.left)}</div><div><strong>正解：</strong>${escapeHtml(it.right)}</div><div style="color:var(--muted);">💡 ${escapeHtml(it.hint)}</div></div>`).join("") : `<div class="perfect-box">🎉 ミスなしパーフェクト！</div>`
+      });
+    }
+
+    function startSortGame(isWeak = false) {
+      playSound("tap"); lastSession = { tab:"sort", courseId:selectedSortCourse, isWeak };
+      const isA = selectedSortCourse === "A", src = isA ? SORT_A : SORT_B, field = isA ? "weakSortAIds" : "weakSortBIds";
+      let pool = [...src];
+      if (isWeak) { const st = loadStorage(); pool = src.filter(q => st[field].includes(q.id)); if (!pool.length) { renderStartScreen(); return; } }
+      if (sortState.hintTimer) clearTimeout(sortState.hintTimer);
+      sortState = { courseId:selectedSortCourse, isWeakMode:isWeak, weakField:field, questions:shuffle(pool), index:0, missCount:0, missedList:[], isLocked:false, hintTimer:null };
+      document.getElementById("sortMiss").textContent = "0";
+      document.getElementById("sortHintToast").classList.remove("show", "ok-toast");
+      showScreen("sortPlayScreen"); renderSortQ(); startTimer("sortTimer");
+    }
+
+    function renderSortQ() {
+      const q = sortState.questions[sortState.index];
+      document.getElementById("sortProgress").textContent = `${sortState.index + 1} / ${sortState.questions.length}`;
+      document.getElementById("sortProgressBar").style.width = `${Math.round((sortState.index / sortState.questions.length) * 100)}%`;
+      document.getElementById("sortCatPill").textContent = q.cat;
+      document.getElementById("sortPromptText").textContent = q.text;
+      document.getElementById("sortPromptCard").classList.remove("flash-ok", "flash-ng");
+
+      const wrap = document.getElementById("sortChoiceWrap");
+      if (sortState.courseId === "A") {
+        wrap.innerHTML = `
+          <button class="choice-btn btn-left"  type="button" data-ans="left"><span class="choice-main">✅ 3METs未満</span><span class="choice-sub">← キー（許可目安）</span></button>
+          <button class="choice-btn btn-right" type="button" data-ans="right"><span class="choice-main">🔥 3METs以上</span><span class="choice-sub">→ キー（中〜高強度）</span></button>`;
+      } else {
+        wrap.innerHTML = `
+          <button class="choice-btn btn-left"  type="button" data-ans="left"><span class="choice-main">⭕ 正しい</span><span class="choice-sub">← キー</span></button>
+          <button class="choice-btn btn-right" type="button" data-ans="right"><span class="choice-main">❌ 誤り</span><span class="choice-sub">→ キー</span></button>`;
+      }
+      wrap.querySelectorAll("button").forEach(b => { b.onclick = () => handleSortAnswer(b.dataset.ans); });
+    }
+
+    function handleSortAnswer(val) {
+      if (sortState.isLocked) return;
+      sortState.isLocked = true;
+      const q = sortState.questions[sortState.index], card = document.getElementById("sortPromptCard");
+      if (val === q.ans) {
+        playSound("ok"); card.classList.add("flash-ok");
+        if (sortState.isWeakMode) removeWeak(sortState.weakField, q.id);
+        showToast("sortHintToast", `⭕ 正解！ ${q.hint}`, sortState, true);
+        setTimeout(advanceSortQ, 380);
+      } else {
+        playSound("ng"); card.classList.add("flash-ng");
+        sortState.missCount++; document.getElementById("sortMiss").textContent = String(sortState.missCount);
+        sortState.missedList.push(q); addWeak(sortState.weakField, q.id);
+        showToast("sortHintToast", `❌ 不正解… ${q.hint}`, sortState, false);
+        setTimeout(advanceSortQ, 700);
+      }
+    }
+
+    function advanceSortQ() {
+      sortState.index++;
+      if (sortState.index >= sortState.questions.length) {
+        document.getElementById("sortProgressBar").style.width = "100%";
+        stopTimer(); elapsedSec = (performance.now() - startTime) / 1000; playSound("clear");
+        const rank = calcRank(sortState.missCount), isNew = !sortState.isWeakMode ? saveRecord(`sort_${sortState.courseId}`, elapsedSec, rank) : false;
+        const rate = Math.round(((sortState.questions.length - sortState.missedList.length) / sortState.questions.length) * 100);
+        renderCommonResult({
+          rank, timeSec:elapsedSec, misses:sortState.missCount, isNewRecord:isNew, thirdLabel:"正答率", thirdValue:`${rate}%`,
+          reviewTitle: sortState.missedList.length ? "今回ミスした項目（弱点登録済み）" : "今回の結果",
+          reviewHtml: sortState.missedList.length ? sortState.missedList.map(q => `<div class="review-item"><div class="review-name">${escapeHtml(q.text)}</div><div style="color:var(--muted);">💡 ${escapeHtml(q.hint)}</div></div>`).join("") : `<div class="perfect-box">🎉 ミスなしパーフェクト！</div>`
+        });
+      } else { renderSortQ(); sortState.isLocked = false; }
+    }
+
+    /* =========================================================================
+       7. トップ画面・まとめ図鑑・共通リザルト
+       ========================================================================= */
+    function renderCourseButtons(elId, courses, selId, prefix, onSel) {
+      const st = loadStorage(), el = document.getElementById(elId); el.innerHTML = "";
+      courses.forEach(c => {
+        const rec = st.records[`${prefix}_${c.id}`], btn = document.createElement("button"); btn.type = "button";
+        btn.className = "select-btn" + (selId === c.id ? " selected" : "");
+        btn.innerHTML = `<div class="select-btn-left"><span>${escapeHtml(c.label)}</span><span class="sub">${escapeHtml(c.sub)}</span></div>
+          <span class="record-pill ${rec ? "has-record" : ""}">${rec ? `<span class="mini-rank rank-${rec.bestRank}">${rec.bestRank}</span><span>${rec.bestTime.toFixed(1)}秒</span>` : "未挑戦"}</span>`;
+        btn.onclick = () => { playSound("tap"); onSel(c.id); renderStartScreen(); };
+        el.appendChild(btn);
+      });
+    }
+
+    function renderStartScreen() {
+      KokushiModule.updateEntryBadge();
+      ["visual","match","sort","summary"].forEach(t => {
+        const cap = t.charAt(0).toUpperCase() + t.slice(1);
+        document.getElementById(`tab${cap}Btn`).classList.toggle("active", activeTab === t);
+        document.getElementById(`panel${cap}`).classList.toggle("active", activeTab === t);
+      });
+
+      const st = loadStorage();
+      document.getElementById("subIndexBtn").classList.toggle("active", visualSub === "index");
+      document.getElementById("subCalcBtn").classList.toggle("active", visualSub === "calc");
+      document.getElementById("subMapBtn").classList.toggle("active", visualSub === "map");
+
+      document.getElementById("viewIndex").style.display = visualSub === "index" ? "flex" : "none";
+      document.getElementById("viewCalc").style.display  = visualSub === "calc"  ? "flex" : "none";
+      document.getElementById("viewMap").style.display   = visualSub === "map"   ? "flex" : "none";
+
+      if (activeTab === "visual") {
+        if (visualSub === "index") renderIndexView();
+        else if (visualSub === "calc") renderCalcView();
+        else renderMapView();
+      }
+
+      renderCourseButtons("matchCourseList", MATCH_COURSES, selectedMatchCourse, "match", id => { selectedMatchCourse = id; });
+      const wm = st.weakMatchIds.filter(id => MATCH_ITEMS.some(x => x.id === id));
+      document.getElementById("weakMatchBtn").style.display = wm.length ? "block" : "none";
+      document.getElementById("weakMatchCount").textContent = String(wm.length);
+      const mr = st.records[`match_${selectedMatchCourse}`];
+      document.getElementById("matchBestText").textContent = mr ? `最高記録：ランク ${mr.bestRank} ／ ${mr.bestTime.toFixed(1)}秒` : "まだクリア記録がありません";
+
+      renderCourseButtons("sortCourseList", SORT_COURSES, selectedSortCourse, "sort", id => { selectedSortCourse = id; });
+      const sField = selectedSortCourse === "A" ? "weakSortAIds" : "weakSortBIds";
+      const ws = st[sField] || [];
+      document.getElementById("weakSortBtn").style.display = ws.length ? "block" : "none";
+      document.getElementById("weakSortCount").textContent = String(ws.length);
+      const sr = st.records[`sort_${selectedSortCourse}`];
+      document.getElementById("sortBestText").textContent = sr ? `最高記録：ランク ${sr.bestRank} ／ ${sr.bestTime.toFixed(1)}秒` : "まだクリア記録がありません";
+
+      if (activeTab === "summary") { renderSummaryFilters(); renderCheatList(); renderSummaryTopics(); }
+    }
+
+    function renderSummaryFilters() {
+      const opts = [
+        { k:"all",    l:"すべて" },
+        { k:"white",  l:"⬜ 1.0〜1.5" },
+        { k:"blue",   l:"🟦 1.6〜2.9" },
+        { k:"yellow", l:"🟨 3.0〜5.9" },
+        { k:"red",    l:"🟥 6.0以上" }
+      ];
+      const el = document.getElementById("summaryFilters"); el.innerHTML = "";
+      opts.forEach(o => {
+        const b = document.createElement("button"); b.type = "button";
+        b.className = "filter-chip" + (summaryColorFilter === o.k ? " active" : ""); b.textContent = o.l;
+        b.onclick = () => { playSound("tap"); summaryColorFilter = o.k; renderSummaryFilters(); renderCheatList(); };
+        el.appendChild(b);
+      });
+    }
+
+    function renderCheatList() {
+      const kw = (document.getElementById("summarySearch").value || "").trim().toLowerCase();
+      const list = METS_ACTIVITIES.filter(act => {
+        if (summaryColorFilter === "white"  && act.mets > 1.5) return false;
+        if (summaryColorFilter === "blue"   && (act.mets <= 1.5 || act.mets >= 3.0)) return false;
+        if (summaryColorFilter === "yellow" && (act.mets < 3.0 || act.mets >= 6.0)) return false;
+        if (summaryColorFilter === "red"    && act.mets < 6.0) return false;
+        if (kw && !`${act.name} ${act.cat} ${act.mets}`.toLowerCase().includes(kw)) return false;
+        return true;
+      });
+      document.getElementById("summaryCountText").textContent = `${list.length}項目`;
+      document.getElementById("cheatList").innerHTML = list.length
+        ? list.map(a => `<div class="cheat-item"><div><div style="font-weight:800;">${escapeHtml(a.name)}</div><div style="font-size:0.67rem; color:var(--muted); font-weight:700;">${escapeHtml(a.cat)}</div></div><span class="mets-pill ${getMetsColorClass(a.mets)}">${a.mets.toFixed(1)} METs</span></div>`).join("")
+        : `<div style="text-align:center; padding:14px; color:var(--muted); font-size:0.8rem;">該当項目なし</div>`;
+    }
+
+    function renderSummaryTopics() {
+      const wrap = document.getElementById("summaryGroupTopics");
+      if (wrap.dataset.done === "1") return;
+      wrap.dataset.done = "1";
+      wrap.innerHTML = GROUP_TOPICS.map((t, i) => `<div class="group-card"><div class="group-q">お題${i+1}：${escapeHtml(t.q)}</div><button class="toggle-answer-btn" type="button" data-i="${i}">解答を見る</button><div id="gAns${i}" class="group-ans">${t.a}</div></div>`).join("");
+      wrap.querySelectorAll(".toggle-answer-btn").forEach(b => { b.onclick = () => { playSound("tap"); document.getElementById(`gAns${b.dataset.i}`).classList.toggle("open"); }; });
+    }
+
+    function showToast(id, text, st, isOk) {
+      const el = document.getElementById(id); el.textContent = text;
+      el.className = `hint-toast show${isOk ? " ok-toast" : ""}`;
+      if (st.hintTimer) clearTimeout(st.hintTimer);
+      st.hintTimer = setTimeout(() => el.classList.remove("show"), 3400);
+    }
+
+    function renderCommonResult({ rank, timeSec, misses, isNewRecord, thirdLabel, thirdValue, reviewTitle, reviewHtml }) {
+      document.getElementById("newRecordBadge").style.display = isNewRecord ? "inline-block" : "none";
+      const rEl = document.getElementById("rankBadge"); rEl.textContent = rank; rEl.className = `rank-badge ${rank}`;
+      document.getElementById("resultSub").textContent = rank === "S" ? "パーフェクト！代謝とMETsが完璧です！" : (rank === "A" ? "素晴らしい！あと少しでSランク！" : "解説を見直してリベンジしよう！");
+      document.getElementById("finalTime").textContent = `${timeSec.toFixed(1)}秒`;
+      document.getElementById("finalMiss").textContent = `${misses}回`;
+      document.getElementById("finalThirdLabel").textContent = thirdLabel;
+      document.getElementById("finalThirdValue").textContent = thirdValue;
+      document.getElementById("reviewSectionTitle").textContent = reviewTitle;
+      document.getElementById("reviewList").innerHTML = reviewHtml;
+      showScreen("resultScreen");
+    }
+
+    /* =========================================================================
+       8. 国家試験 過去問モジュール（全24問・2つ選べ判定対応）
+       ========================================================================= */
+    const KokushiModule = (() => {
+      let qs = [], idx = 0, sel = new Set(), answered = false, okCnt = 0, missed = [];
+
+      function showView(id) { document.querySelectorAll(".kokushi-view").forEach(v => v.classList.remove("active")); document.getElementById(id).classList.add("active"); document.getElementById("kokushiOverlay").scrollTop = 0; }
+      function loadRec() {
+        try {
+          const r = JSON.parse(localStorage.getItem(KOKUSHI_KEY) || "{}");
+          const valid = new Set(KOKUSHI_DATA.map(q => q.id));
+          return { cleared:[...new Set((r.cleared||[]).filter(i=>valid.has(i)))], weak:[...new Set((r.weak||[]).filter(i=>valid.has(i)))] };
+        } catch (e) { return { cleared:[], weak:[] }; }
+      }
+      function saveRec(r) { try { localStorage.setItem(KOKUSHI_KEY, JSON.stringify({ cleared:[...new Set(r.cleared)], weak:[...new Set(r.weak)] })); } catch (e) {} }
+
+      function updateEntryBadge() {
+        const r = loadRec(), tot = KOKUSHI_DATA.length, pct = Math.round((r.cleared.length / tot) * 100);
+        document.getElementById("kokushiEntryBadge").textContent = `クリア ${r.cleared.length}/${tot}問・弱点 ${r.weak.length}問`;
+        document.getElementById("kokushiEntryMiniBar").style.width = `${pct}%`;
+      }
+
+      function openStart() {
+        stopTimer(); playSound("tap");
+        const r = loadRec(), tot = KOKUSHI_DATA.length, pct = Math.round((r.cleared.length / tot) * 100);
+        document.getElementById("kokushiStartProgressText").textContent = `クリア済 ${r.cleared.length} / ${tot}問`;
+        document.getElementById("kokushiStartProgressPct").textContent = `${pct}%`;
+        document.getElementById("kokushiStartProgressBar").style.width = `${pct}%`;
+        document.getElementById("kWeakCount").textContent = String(r.weak.length);
+        document.getElementById("kBtnWeak").disabled = r.weak.length === 0;
+        document.getElementById("kokushiOverlay").classList.add("open");
+        showView("kokushiStartView");
+      }
+
+      function closeOverlay() { playSound("tap"); document.getElementById("kokushiOverlay").classList.remove("open"); renderStartScreen(); }
+
+      function startSession(course) {
+        playSound("tap"); const r = loadRec();
+        if (course === "weak") qs = shuffle(KOKUSHI_DATA.filter(q => r.weak.includes(q.id)));
+        else if (course === "sessionMissed") qs = shuffle([...missed]);
+        else if (course === "all") qs = shuffle(KOKUSHI_DATA);
+        else qs = shuffle(KOKUSHI_DATA.filter(q => q.cat === course));
+        if (!qs.length) { openStart(); return; }
+        idx = 0; okCnt = 0; missed = [];
+        showView("kokushiPlayView"); renderQ();
+      }
+
+      function renderQ() {
+        const q = qs[idx], req = q.answers.length;
+        const catNames = { bm:"🔬 基礎代謝", mets:"⚡ METs・RMR", glyco:"🧪 糖質・解糖" };
+        sel = new Set(); answered = false;
+        document.getElementById("kMetaBadge").textContent = `問${q.num}（${q.meta}）`;
+        document.getElementById("kCatBadge").textContent = catNames[q.cat] || "代謝";
+        const tb = document.getElementById("kTypeBadge");
+        tb.className = `kokushi-type-badge ${req > 1 ? "multi" : "single"}`;
+        tb.textContent = req > 1 ? `${req}つ選べ` : "1つ選べ";
+        document.getElementById("kPlayProgress").textContent = `${idx + 1} / ${qs.length}`;
+        document.getElementById("kQuestionText").textContent = q.question;
+
+        document.getElementById("kExplainCard").className = "kokushi-explain-card";
+        const sb = document.getElementById("kSubmitBtn"); sb.style.display = "block"; sb.disabled = true;
+        sb.textContent = req > 1 ? `${req}つ選んで解答を決定` : "解答を決定";
+        renderChoices();
+      }
+
+      function renderChoices() {
+        const q = qs[idx], list = document.getElementById("kChoicesList"); list.innerHTML = "";
+        const validSet = new Set(q.answers);
+        q.choices.forEach((txt, i) => {
+          const n = i + 1, btn = document.createElement("button"); btn.type = "button"; btn.className = "kokushi-choice-btn";
+          if (!answered) { if (sel.has(n)) btn.classList.add("selected"); }
+          else {
+            btn.disabled = true;
+            if (validSet.has(n)) btn.classList.add("is-correct");
+            else if (sel.has(n)) btn.classList.add("is-wrong");
+          }
+          btn.innerHTML = `<span class="kokushi-choice-num">${n}</span><span>${escapeHtml(txt)}</span>`;
+          btn.onclick = () => {
+            if (answered) return;
+            playSound("tap");
+            const req = q.answers.length;
+            if (req === 1) { sel.clear(); sel.add(n); }
+            else { if (sel.has(n)) sel.delete(n); else if (sel.size < req) sel.add(n); }
+            document.getElementById("kSubmitBtn").disabled = sel.size !== req;
+            renderChoices();
+          };
+          list.appendChild(btn);
+        });
+      }
+
+      function judge() {
+        if (answered) return;
+        answered = true;
+        const q = qs[idx];
+        const sortedSel = [...sel].sort((a,b) => a - b);
+        const sortedAns = [...q.answers].sort((a,b) => a - b);
+        const isOk = sortedSel.length === sortedAns.length && sortedSel.every((v,i) => v === sortedAns[i]);
+
+        const r = loadRec();
+        if (isOk) { playSound("ok"); okCnt++; if (!r.cleared.includes(q.id)) r.cleared.push(q.id); r.weak = r.weak.filter(i => i !== q.id); }
+        else { playSound("ng"); missed.push(q); if (!r.weak.includes(q.id)) r.weak.push(q.id); }
+        saveRec(r); updateEntryBadge();
+        document.getElementById("kSubmitBtn").style.display = "none";
+        renderChoices();
+
+        const ec = document.getElementById("kExplainCard"); ec.className = `kokushi-explain-card open ${isOk ? "ok" : "ng"}`;
+        const jt = document.getElementById("kJudgeTitle"); jt.className = `kokushi-judge-title ${isOk ? "ok" : "ng"}`;
+        jt.innerHTML = `<span>${isOk ? "⭕ 正解！" : "❌ 不正解…"}</span><span style="font-size:0.82rem;">正解：${q.answers.join("・")}</span>`;
+        document.getElementById("kPointBox").innerHTML = `<strong>💡 要点解説：</strong>${escapeHtml(q.point)}`;
+        document.getElementById("kNextBtn").textContent = (idx + 1 < qs.length) ? "次の問題へ ▶" : "結果を見る ▶";
+      }
+
+      function next() {
+        playSound("tap"); idx++;
+        if (idx < qs.length) { renderQ(); document.getElementById("kokushiOverlay").scrollTop = 0; }
+        else {
+          playSound("clear");
+          const rate = Math.round((okCnt / qs.length) * 100), rank = rate === 100 ? "S" : (rate >= 80 ? "A" : "B");
+          const r = loadRec(), rb = document.getElementById("kRankBadge"); rb.textContent = rank; rb.className = `rank-badge ${rank}`;
+          document.getElementById("kResultSub").textContent = rank === "S" ? "全問正解パーフェクト！" : (rank === "A" ? "素晴らしい高得点！" : "解説を見直して弱点復習しよう！");
+          document.getElementById("kFinalScore").textContent = `${okCnt} / ${qs.length}問`;
+          document.getElementById("kFinalRate").textContent = `${rate}%`;
+          document.getElementById("kFinalCleared").textContent = `${r.cleared.length} / ${KOKUSHI_DATA.length}問`;
+          document.getElementById("kMissTitle").textContent = missed.length ? `今回間違えた問題（${missed.length}問）` : "今回の結果";
+          document.getElementById("kMissList").innerHTML = missed.length
+            ? missed.map(q => `<div class="review-item"><div style="font-size:0.71rem; font-weight:800; color:#b45309;">問${q.num}（${escapeHtml(q.meta)}）</div><div style="font-weight:800;">${escapeHtml(q.question)}</div><div style="color:var(--muted);">💡 ${escapeHtml(q.point)}</div></div>`).join("")
+            : `<div class="perfect-box">🎉 全問正解パーフェクト！</div>`;
+          const wb = document.getElementById("kResultWeakBtn");
+          wb.style.display = missed.length ? "block" : "none";
+          document.getElementById("kResultWeakCount").textContent = String(missed.length);
+          showView("kokushiResultView");
+        }
+      }
+
+      function init() {
+        document.getElementById("kokushiEntryBtn").onclick = openStart;
+        document.getElementById("kokushiCloseBtn").onclick = closeOverlay;
+        document.getElementById("kResultBackBtn").onclick = closeOverlay;
+        document.getElementById("kBtnAll").onclick   = () => startSession("all");
+        document.getElementById("kBtnBm").onclick    = () => startSession("bm");
+        document.getElementById("kBtnMets").onclick  = () => startSession("mets");
+        document.getElementById("kBtnGlyco").onclick = () => startSession("glyco");
+        document.getElementById("kBtnWeak").onclick  = () => startSession("weak");
+        document.getElementById("kSubmitBtn").onclick = judge;
+        document.getElementById("kNextBtn").onclick   = next;
+        document.getElementById("kQuitBtn").onclick   = openStart;
+        document.getElementById("kResultWeakBtn").onclick = () => startSession("sessionMissed");
+        document.getElementById("kToTopBtn").onclick  = openStart;
+      }
+      return { init, updateEntryBadge };
+    })();
+
+    /* =========================================================================
+       9. イベントリスナー登録・初期化
+       ========================================================================= */
+    document.getElementById("soundToggle").onclick = (e) => { soundOn = !soundOn; e.target.textContent = soundOn ? "🔊 音 ON" : "🔇 音 OFF"; if (soundOn) playSound("tap"); };
+
+    document.getElementById("tabVisualBtn").onclick  = () => { playSound("tap"); activeTab = "visual";  renderStartScreen(); };
+    document.getElementById("tabMatchBtn").onclick   = () => { playSound("tap"); activeTab = "match";   renderStartScreen(); };
+    document.getElementById("tabSortBtn").onclick    = () => { playSound("tap"); activeTab = "sort";    renderStartScreen(); };
+    document.getElementById("tabSummaryBtn").onclick = () => { playSound("tap"); activeTab = "summary"; renderStartScreen(); };
+
+    document.getElementById("subIndexBtn").onclick = () => { playSound("tap"); visualSub = "index"; renderStartScreen(); };
+    document.getElementById("subCalcBtn").onclick  = () => { playSound("tap"); visualSub = "calc";  renderStartScreen(); };
+    document.getElementById("subMapBtn").onclick   = () => { playSound("tap"); visualSub = "map";   renderStartScreen(); };
+
+    document.querySelectorAll(".rq-btn").forEach(b => {
+      b.onclick = () => { playSound("tap"); selectedRq = b.dataset.rq; renderIndexView(); };
+    });
+
+    document.getElementById("simActivitySelect").onchange = () => { playSound("tap"); renderCalcView(); };
+    document.getElementById("simWeightRange").oninput = renderCalcView;
+    document.getElementById("simMinRange").oninput = renderCalcView;
+
+    document.getElementById("nextDrillBtn").onclick = () => {
+      playSound("tap");
+      drillIdx = (drillIdx + 1) % DRILL_PROBLEMS.length;
+      document.getElementById("drillAnswer").style.display = "none";
+      renderCalcView();
+    };
+    document.getElementById("toggleDrillAnsBtn").onclick = () => {
+      playSound("tap");
+      const el = document.getElementById("drillAnswer");
+      el.style.display = el.style.display === "none" ? "block" : "none";
+    };
+
+    document.getElementById("limAllBtn").onclick = () => { playSound("tap"); mapLimit = "all"; renderMapView(); };
+    document.getElementById("lim3Btn").onclick   = () => { playSound("tap"); mapLimit = "3";   renderMapView(); };
+    document.getElementById("lim7Btn").onclick   = () => { playSound("tap"); mapLimit = "7";   renderMapView(); };
+
+    document.getElementById("startMatchBtn").onclick = () => startMatchGame(false);
+    document.getElementById("weakMatchBtn").onclick  = () => startMatchGame(true);
+    document.getElementById("startSortBtn").onclick  = () => startSortGame(false);
+    document.getElementById("weakSortBtn").onclick   = () => startSortGame(true);
+
+    document.addEventListener("keydown", (e) => {
+      if (!document.getElementById("sortPlayScreen").classList.contains("active")) return;
+      if (document.getElementById("kokushiOverlay").classList.contains("open")) return;
+      if (e.key === "ArrowLeft") { e.preventDefault(); handleSortAnswer("left"); }
+      else if (e.key === "ArrowRight") { e.preventDefault(); handleSortAnswer("right"); }
+    });
+
+    document.getElementById("summarySearch").addEventListener("input", renderCheatList);
+
+    const backHome = () => { stopTimer(); playSound("tap"); renderStartScreen(); showScreen("startScreen"); };
+    document.getElementById("quitMatchBtn").onclick = backHome;
+    document.getElementById("quitSortBtn").onclick  = backHome;
+    document.getElementById("backHomeBtn").onclick  = backHome;
+
+    document.getElementById("retryBtn").onclick = () => {
+      if (!lastSession) { backHome(); return; }
+      if (lastSession.tab === "match") { selectedMatchCourse = lastSession.courseId; startMatchGame(lastSession.isWeak); }
+      else { selectedSortCourse = lastSession.courseId; startSortGame(lastSession.isWeak); }
+    };
+
+    KokushiModule.init();
+    renderStartScreen();
+  </script>
+</body>
+</html>
